@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Register – MedVault</title>
+<meta name="description" content="Register your hospital or pharmacy on MedVault. Every organisation is licence-checked before it goes live.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap navin">
+    <a class="brand" href="index.html" aria-label="MedVault home">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="9" width="24" height="10" rx="5" transform="rotate(-35 14 14)" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10.2 17.8l7.6-7.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      MedVault
+    </a>
+    <div class="navr">
+      <a href="status.html" class="hide-sm">Check status</a>
+      <span class="muted hide-sm">Already registered?</span>
+      <button class="link-btn" id="loginBtn" type="button">Log in</button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="wrap center">
+    <ol class="stepper" id="stepper" aria-label="Registration progress">
+      <li data-step="1"><span class="dot">1</span><span class="label">Account type</span></li>
+      <li data-step="2"><span class="dot">2</span><span class="label">Details &amp; licences</span></li>
+      <li data-step="3"><span class="dot">3</span><span class="label">Review</span></li>
+    </ol>
+
+    <!-- STEP 1: account type -->
+    <section id="step1" class="center" aria-labelledby="s1title">
+      <div class="intro">
+        <h1 class="page-title" id="s1title">Join MedVault</h1>
+        <p class="page-sub">Tell us what kind of organisation you are. Every account is checked against official licence records before it goes live.</p>
+      </div>
+
+      <fieldset class="options" style="border:0;margin:0;padding:0">
+        <legend class="sr-only">Organisation type</legend>
+        <label class="option">
+          <input type="radio" name="orgType" value="hospital">
+          <span class="option-top">
+            <span class="option-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 21V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v16M3 21h18M12 8v6M9 11h6"/>
+              </svg>
+            </span>
+            <span class="radio" aria-hidden="true"></span>
+          </span>
+          <h2>Hospital or clinic</h2>
+          <p>Search verified pharmacies, hold rare medicines for patients and issue pickup codes.</p>
+          <span class="need-title">You will need</span>
+          <ul class="ticks">
+            <li data-tick>Facility registration certificate</li>
+            <li data-tick>Medical director’s MDCN details</li>
+            <li data-tick>CAC registration number</li>
+          </ul>
+        </label>
+
+        <label class="option">
+          <input type="radio" name="orgType" value="pharmacy">
+          <span class="option-top">
+            <span class="option-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5a5 5 0 0 1-7-7l7-7a5 5 0 0 1 7 7l-7 7zM8.5 8.5l7 7"/></svg></span>
+            <span class="radio" aria-hidden="true"></span>
+          </span>
+          <h2>Pharmacy</h2>
+          <p>List the medicines you stock, respond to hold requests and get a verified badge.</p>
+          <span class="need-title">You will need</span>
+          <ul class="ticks">
+            <li data-tick>PCN premises licence</li>
+            <li data-tick>Superintendent pharmacist’s PCN licence</li>
+            <li data-tick>CAC registration number</li>
+          </ul>
+        </label>
+        
+      </fieldset>
+      <p class="error" id="typeError" role="alert" hidden>Choose hospital or pharmacy to continue</p>
+      <div class="options-actions">
+        <button class="btn" id="toStep2" type="button">Continue</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: details & licences -->
+    <section id="step2" class="card narrow" hidden aria-labelledby="s2title">
+      <form id="regForm" class="stack" novalidate>
+        <div>
+          <h1 class="page-title" id="s2title">Register</h1>
+          <p class="page-sub" id="s2sub"></p>
+        </div>
+        <div id="resubmitNote" class="note warn" hidden></div>
+        <div id="formBody" class="stack"></div>
+        <hr class="divider">
+        <div class="actions">
+          <button class="btn secondary" type="button" id="backTo1">Back</button>
+          <button class="btn" type="submit">Continue to review</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- STEP 3: review -->
+    <section id="step3" class="card narrow" hidden aria-labelledby="s3title">
+      <div class="stack">
+        <div>
+          <h1 class="page-title" id="s3title">Check your details</h1>
+          <p class="page-sub">Make sure everything matches your licence documents. Mismatches are the most common reason for delays.</p>
+        </div>
+        <div id="reviewBody" class="stack"></div>
+        <hr class="divider">
+        <label class="check">
+          <input type="checkbox" id="consent">
+          <span>I confirm these details are correct and agree that MedVault may check them against official registers and store them under the Nigeria Data Protection Act 2023.</span>
+        </label>
+        <p class="error" id="consentError" role="alert" hidden>Tick the box to confirm before submitting</p>
+        <div class="actions">
+          <button class="btn secondary" type="button" id="backTo2">Back</button>
+          <button class="btn" type="button" id="submitBtn">Submit for verification</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap"><span>© MedVault · Connecting hospitals to verified pharmacies</span><a href="mailto:support@medvault.ng">support@medvault.ng</a></div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/registration.js"></script>
+</body>
+</html>
