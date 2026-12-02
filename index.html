@@ -1,1705 +1,397 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>MedVault – find rare medicines in stock, fast</title>
-    <meta
-      name="description"
-      content="MedVault helps hospitals find verified pharmacies that have a rare medicine in stock, hold it for a patient, and hand it over with a one-time pickup code."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script>
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-        document.documentElement.classList.add("js");
-    </script>
-    <style>
-      :root {
-        --bg: #edf1f3;
-        --surface: #ffffff;
-        --ink: #10222f;
-        --muted: #5b6c78;
-        --line: #d3dce1;
-        --action: #1f4fd8;
-        --action-ink: #ffffff;
-        --sel: #e7edfc;
-        --ok: #17794a;
-        --ok-bg: #e1f2e9;
-        --low: #9a5b0b;
-        --low-bg: #faebd0;
-        --out: #6e7c86;
-        --out-bg: #e6ebee;
-        --fresh: #1f4fd8;
-        --stale: #c2790f;
-        --band: #10222f;
-        --band-ink: #e7eff3;
-        --shadow: 0 18px 50px rgba(16, 34, 47, 0.14);
-        color-scheme: light;
-      }
-      [data-theme="dark"] {
-        --bg: #0b151c;
-        --surface: #13222c;
-        --ink: #e7eff3;
-        --muted: #92a4b0;
-        --line: #26394a;
-        --action: #7b98ff;
-        --action-ink: #0b151c;
-        --sel: #1b2e49;
-        --ok: #5ccb92;
-        --ok-bg: #15332a;
-        --low: #ebaa55;
-        --low-bg: #3a2d16;
-        --out: #8a9aa5;
-        --out-bg: #1d2d38;
-        --fresh: #7b98ff;
-        --stale: #ebaa55;
-        --band: #13222c;
-        --band-ink: #e7eff3;
-        --shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
-        color-scheme: dark;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      html {
-        scroll-behavior: smooth;
-        scroll-padding-top: 76px;
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font-family:
-          "Instrument Sans",
-          system-ui,
-          -apple-system,
-          "Segoe UI",
-          Roboto,
-          sans-serif;
-        font-size: 16px;
-        line-height: 1.55;
-        font-variant-numeric: tabular-nums;
-      }
-      a {
-        color: inherit;
-      }
-      button {
-        font: inherit;
-        color: inherit;
-        cursor: pointer;
-      }
-      :focus-visible {
-        outline: 3px solid var(--action);
-        outline-offset: 3px;
-        border-radius: 6px;
-      }
-      .skip {
-        position: absolute;
-        left: -999px;
-        top: 8px;
-        background: var(--ink);
-        color: var(--bg);
-        padding: 8px 14px;
-        border-radius: 8px;
-        z-index: 100;
-      }
-      .skip:focus {
-        left: 8px;
-      }
-      .wrap {
-        max-width: 1160px;
-        margin: 0 auto;
-        padding: 0 24px;
-      }
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedVault – find rare medicines in stock, fast</title>
+<meta name="description" content="MedVault helps hospitals find verified pharmacies that have a rare medicine in stock, hold it for a patient, and hand it over with a one-time pickup code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --ink:#10222F; --muted:#5B6C78; --line:#D3DCE1;
+  --action:#1F4FD8; --action-ink:#FFFFFF; --sel:#E7EDFC;
+  --ok:#17794A; --ok-bg:#E1F2E9; --low:#9A5B0B; --low-bg:#FAEBD0; --out:#6E7C86; --out-bg:#E6EBEE;
+  --fresh:#1F4FD8; --stale:#C2790F; --band:#10222F; --band-ink:#E7EFF3;
+  --shadow:0 18px 50px rgba(16,34,47,.14);
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#0B151C; --surface:#13222C; --ink:#E7EFF3; --muted:#92A4B0; --line:#26394A;
+  --action:#7B98FF; --action-ink:#0B151C; --sel:#1B2E49;
+  --ok:#5CCB92; --ok-bg:#15332A; --low:#EBAA55; --low-bg:#3A2D16; --out:#8A9AA5; --out-bg:#1D2D38;
+  --fresh:#7B98FF; --stale:#EBAA55; --band:#13222C; --band-ink:#E7EFF3;
+  --shadow:0 18px 50px rgba(0,0,0,.55);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.55;font-variant-numeric:tabular-nums}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--action);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 
-      /* nav */
-      .nav {
-        position: sticky;
-        top: 0;
-        z-index: 30;
-        background: color-mix(in srgb, var(--surface) 92%, transparent);
-        backdrop-filter: blur(10px);
-        border-bottom: 1px solid var(--line);
-      }
-      .navin {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        height: 64px;
-      }
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-weight: 700;
-        font-size: 19px;
-        letter-spacing: -0.01em;
-        text-decoration: none;
-      }
-      .links {
-        display: flex;
-        gap: 26px;
-        font-size: 15px;
-        font-weight: 500;
-      }
-      .links a {
-        text-decoration: none;
-        color: var(--muted);
-      }
-      .links a:hover {
-        color: var(--ink);
-      }
-      .navr {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .icon-btn {
-        border: 1px solid var(--line);
-        background: transparent;
-        border-radius: 10px;
-        width: 38px;
-        height: 38px;
-        display: grid;
-        place-items: center;
-      }
-      .icon-btn:hover {
-        background: var(--sel);
-      }
-      .btn {
-        border: 0;
-        border-radius: 11px;
-        padding: 0 20px;
-        height: 46px;
-        font-weight: 600;
-        background: var(--action);
-        color: var(--action-ink);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        text-decoration: none;
-        white-space: nowrap;
-      }
-      .btn:hover {
-        filter: brightness(1.08);
-      }
-      .btn.ghost {
-        background: transparent;
-        color: var(--ink);
-        border: 1px solid var(--line);
-      }
-      .btn.ghost:hover {
-        background: var(--sel);
-        filter: none;
-      }
-      .btn.sm {
-        height: 38px;
-        padding: 0 16px;
-        font-size: 14.5px;
-      }
-      .btn.big {
-        height: 52px;
-        font-size: 17px;
-        padding: 0 26px;
-      }
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.01em;text-decoration:none}
+.links{display:flex;gap:26px;font-size:15px;font-weight:500}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.navr{display:flex;align-items:center;gap:10px}
+.icon-btn{border:1px solid var(--line);background:transparent;border-radius:10px;width:38px;height:38px;display:grid;place-items:center}
+.icon-btn:hover{background:var(--sel)}
+.btn{border:0;border-radius:11px;padding:0 20px;height:46px;font-weight:600;background:var(--action);color:var(--action-ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--sel);filter:none}
+.btn.sm{height:38px;padding:0 16px;font-size:14.5px}
+.btn.big{height:52px;font-size:17px;padding:0 26px}
 
-      /* hero */
-      .hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-        gap: 48px;
-        align-items: center;
-        padding-top: 72px;
-        padding-bottom: 80px;
-      }
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        margin: 0 0 18px;
-        font-size: 14px;
-        font-weight: 600;
-        color: var(--action);
-      }
-      .eyebrow::before {
-        content: "";
-        width: 22px;
-        height: 2px;
-        background: var(--action);
-      }
-      h1 {
-        margin: 0 0 20px;
-        font-size: clamp(34px, 5.4vw, 58px);
-        line-height: 1.03;
-        letter-spacing: -0.035em;
-        font-weight: 700;
-        max-width: 15ch;
-      }
-      .lede {
-        margin: 0 0 30px;
-        font-size: clamp(17px, 1.6vw, 19.5px);
-        color: var(--muted);
-        max-width: 52ch;
-      }
-      .cta {
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-      .fine {
-        margin: 16px 0 0;
-        font-size: 14px;
-        color: var(--muted);
-      }
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:48px;align-items:center;padding-top:72px;padding-bottom:80px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;font-size:14px;font-weight:600;color:var(--action)}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--action)}
+h1{margin:0 0 20px;font-size:clamp(34px,5.4vw,58px);line-height:1.03;letter-spacing:-.035em;font-weight:700;max-width:15ch}
+.lede{margin:0 0 30px;font-size:clamp(17px,1.6vw,19.5px);color:var(--muted);max-width:52ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.fine{margin:16px 0 0;font-size:14px;color:var(--muted)}
 
-      /* product peek */
-      .peek {
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        box-shadow: var(--shadow);
-        overflow: hidden;
-      }
-      .peek-top {
-        padding: 16px 18px;
-        border-bottom: 1px solid var(--line);
-      }
-      .fake-search {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        border: 2px solid var(--ink);
-        border-radius: 12px;
-        padding: 10px 14px;
-        font-weight: 500;
-      }
-      .fake-search svg {
-        color: var(--muted);
-        flex: none;
-      }
-      .peek-sum {
-        display: flex;
-        justify-content: space-between;
-        gap: 10px;
-        margin-top: 12px;
-        font-size: 14px;
-        color: var(--muted);
-      }
-      .peek-sum b {
-        color: var(--ink);
-      }
-      .prow {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 2px 14px;
-        padding: 14px 18px 14px 16px;
-        border-bottom: 1px solid var(--line);
-        border-left: 5px solid var(--out);
-      }
-      .prow:last-of-type {
-        border-bottom: 0;
-      }
-      .prow.ok {
-        border-left-color: var(--ok);
-      }
-      .prow.low {
-        border-left-color: var(--low);
-      }
-      .prow .n {
-        font-weight: 600;
-      }
-      .prow .s {
-        font-size: 13.5px;
-        color: var(--muted);
-      }
-      .prow .r {
-        text-align: right;
-      }
-      .pill {
-        display: inline-flex;
-        align-items: center;
-        font-weight: 600;
-        font-size: 13px;
-        padding: 2px 9px;
-        border-radius: 7px;
-      }
-      .pill.ok {
-        background: var(--ok-bg);
-        color: var(--ok);
-      }
-      .pill.low {
-        background: var(--low-bg);
-        color: var(--low);
-      }
-      .fresh {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        font-size: 13px;
-        color: var(--muted);
-        margin-top: 6px;
-      }
-      .gauge {
-        display: flex;
-        gap: 3px;
-        align-items: flex-end;
-        height: 16px;
-      }
-      .gauge i {
-        width: 7px;
-        border-radius: 2px;
-        background: var(--line);
-        display: block;
-        transform-origin: bottom;
-      }
-      .gauge i:nth-child(1) {
-        height: 6px;
-      }
-      .gauge i:nth-child(2) {
-        height: 9px;
-      }
-      .gauge i:nth-child(3) {
-        height: 12px;
-      }
-      .gauge i:nth-child(4) {
-        height: 14px;
-      }
-      .gauge i:nth-child(5) {
-        height: 16px;
-      }
-      .gauge.f i.on {
-        background: var(--fresh);
-      }
-      .gauge.s i.on {
-        background: var(--stale);
-      }
-      .gauge i.on {
-        animation: grow 0.55s both;
-      }
-      .gauge i:nth-child(2) {
-        animation-delay: 0.08s;
-      }
-      .gauge i:nth-child(3) {
-        animation-delay: 0.16s;
-      }
-      .gauge i:nth-child(4) {
-        animation-delay: 0.24s;
-      }
-      .gauge i:nth-child(5) {
-        animation-delay: 0.32s;
-      }
-      @keyframes grow {
-        from {
-          transform: scaleY(0.1);
-          opacity: 0.3;
-        }
-        to {
-          transform: none;
-          opacity: 1;
-        }
-      }
-      .warn {
-        color: var(--stale);
-        font-weight: 600;
-      }
-      .peek-foot {
-        padding: 11px 18px;
-        background: var(--bg);
-        border-top: 1px solid var(--line);
-        font-size: 13px;
-        color: var(--muted);
-      }
+/* product peek */
+.peek{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.peek-top{padding:16px 18px;border-bottom:1px solid var(--line)}
+.fake-search{display:flex;align-items:center;gap:10px;border:2px solid var(--ink);border-radius:12px;padding:10px 14px;font-weight:500}
+.fake-search svg{color:var(--muted);flex:none}
+.peek-sum{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:14px;color:var(--muted)}
+.peek-sum b{color:var(--ink)}
+.prow{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:14px 18px 14px 16px;border-bottom:1px solid var(--line);border-left:5px solid var(--out)}
+.prow:last-of-type{border-bottom:0}
+.prow.ok{border-left-color:var(--ok)}.prow.low{border-left-color:var(--low)}
+.prow .n{font-weight:600}
+.prow .s{font-size:13.5px;color:var(--muted)}
+.prow .r{text-align:right}
+.pill{display:inline-flex;align-items:center;font-weight:600;font-size:13px;padding:2px 9px;border-radius:7px}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.low{background:var(--low-bg);color:var(--low)}
+.fresh{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);margin-top:6px}
+.gauge{display:flex;gap:3px;align-items:flex-end;height:16px}
+.gauge i{width:7px;border-radius:2px;background:var(--line);display:block;transform-origin:bottom}
+.gauge i:nth-child(1){height:6px}.gauge i:nth-child(2){height:9px}.gauge i:nth-child(3){height:12px}.gauge i:nth-child(4){height:14px}.gauge i:nth-child(5){height:16px}
+.gauge.f i.on{background:var(--fresh)}.gauge.s i.on{background:var(--stale)}
+.gauge i.on{animation:grow .55s both}
+.gauge i:nth-child(2){animation-delay:.08s}.gauge i:nth-child(3){animation-delay:.16s}.gauge i:nth-child(4){animation-delay:.24s}.gauge i:nth-child(5){animation-delay:.32s}
+@keyframes grow{from{transform:scaleY(.1);opacity:.3}to{transform:none;opacity:1}}
+.warn{color:var(--stale);font-weight:600}
+.peek-foot{padding:11px 18px;background:var(--bg);border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 
-      /* sections */
-      section {
-        padding: 84px 0;
-      }
-      .sec-head {
-        max-width: 640px;
-        margin-bottom: 44px;
-      }
-      h2 {
-        margin: 0 0 12px;
-        font-size: clamp(28px, 3.8vw, 40px);
-        line-height: 1.1;
-        letter-spacing: -0.028em;
-      }
-      .sec-head p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 18px;
-      }
-      .problem {
-        padding: 0 0 84px;
-      }
-      .problem p {
-        margin: 0;
-        max-width: 30ch;
-        font-size: clamp(22px, 3vw, 32px);
-        line-height: 1.25;
-        letter-spacing: -0.02em;
-        font-weight: 600;
-      }
-      .problem p span {
-        color: var(--muted);
-        font-weight: 500;
-      }
+/* sections */
+section{padding:84px 0}
+.sec-head{max-width:640px;margin-bottom:44px}
+h2{margin:0 0 12px;font-size:clamp(28px,3.8vw,40px);line-height:1.1;letter-spacing:-.028em}
+.sec-head p{margin:0;color:var(--muted);font-size:18px}
+.problem{padding:0 0 84px}
+.problem p{margin:0;max-width:30ch;font-size:clamp(22px,3vw,32px);line-height:1.25;letter-spacing:-.02em;font-weight:600}
+.problem p span{color:var(--muted);font-weight:500}
 
-      .steps {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 0;
-        counter-reset: s;
-      }
-      .steps li {
-        padding: 0 26px 0 0;
-        position: relative;
-        counter-increment: s;
-      }
-      .steps li::before {
-        content: counter(s);
-        display: grid;
-        place-items: center;
-        width: 42px;
-        height: 42px;
-        border-radius: 50%;
-        background: var(--ink);
-        color: var(--bg);
-        font-weight: 700;
-        margin-bottom: 18px;
-        position: relative;
-        z-index: 1;
-      }
-      .steps li::after {
-        content: "";
-        position: absolute;
-        left: 42px;
-        right: 0;
-        top: 20px;
-        height: 2px;
-        background: var(--line);
-      }
-      .steps li:last-child::after {
-        display: none;
-      }
-      .steps h3 {
-        margin: 0 0 6px;
-        font-size: 19px;
-        letter-spacing: -0.01em;
-      }
-      .steps p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 15.5px;
-      }
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
+.steps li{padding:0 26px 0 0;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;margin-bottom:18px;position:relative;z-index:1}
+.steps li::after{content:"";position:absolute;left:42px;right:0;top:20px;height:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps h3{margin:0 0 6px;font-size:19px;letter-spacing:-.01em}
+.steps p{margin:0;color:var(--muted);font-size:15.5px}
 
-      .two {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-      }
-      .panel {
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        padding: 32px;
-      }
-      .panel .tag {
-        font-size: 13.5px;
-        font-weight: 600;
-        color: var(--action);
-        margin-bottom: 6px;
-      }
-      .panel h3 {
-        margin: 0 0 6px;
-        font-size: 26px;
-        letter-spacing: -0.02em;
-        line-height: 1.15;
-      }
-      .panel > p {
-        margin: 0 0 20px;
-        color: var(--muted);
-      }
-      .ticks {
-        list-style: none;
-        margin: 0 0 24px;
-        padding: 0;
-        display: grid;
-        gap: 0;
-      }
-      .ticks li {
-        display: grid;
-        grid-template-columns: 26px 1fr;
-        gap: 10px;
-        padding: 13px 0;
-        border-top: 1px solid var(--line);
-      }
-      .ticks li:first-child {
-        border-top: 0;
-      }
-      .ticks svg {
-        margin-top: 3px;
-        color: var(--ok);
-      }
-      .ticks b {
-        display: block;
-        font-weight: 600;
-      }
-      .ticks span {
-        color: var(--muted);
-        font-size: 15px;
-      }
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:32px}
+.panel .tag{font-size:13.5px;font-weight:600;color:var(--action);margin-bottom:6px}
+.panel h3{margin:0 0 6px;font-size:26px;letter-spacing:-.02em;line-height:1.15}
+.panel>p{margin:0 0 20px;color:var(--muted)}
+.ticks{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:0}
+.ticks li{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.ticks li:first-child{border-top:0}
+.ticks svg{margin-top:3px;color:var(--ok)}
+.ticks b{display:block;font-weight:600}
+.ticks span{color:var(--muted);font-size:15px}
 
-      /* trust */
-      .trust {
-        display: grid;
-        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-        gap: 56px;
-        align-items: center;
-      }
-      .slip {
-        position: relative;
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        padding: 26px 24px 22px;
-        box-shadow: var(--shadow);
-        max-width: 400px;
-        margin: 0 auto;
-        width: 100%;
-      }
-      .slip::before {
-        content: "";
-        position: absolute;
-        left: -1px;
-        right: -1px;
-        top: 66px;
-        border-top: 2px dashed var(--line);
-      }
-      .notch {
-        position: absolute;
-        top: 57px;
-        width: 18px;
-        height: 18px;
-        border-radius: 50%;
-        background: var(--bg);
-        border: 1px solid var(--line);
-      }
-      .notch.l {
-        left: -10px;
-      }
-      .notch.r {
-        right: -10px;
-      }
-      .slip .head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        height: 28px;
-        margin-bottom: 32px;
-        font-weight: 700;
-      }
-      .ref {
-        font-size: clamp(28px, 4.4vw, 36px);
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-align: center;
-      }
-      .refsub {
-        text-align: center;
-        color: var(--muted);
-        font-size: 13.5px;
-        margin-bottom: 16px;
-      }
-      .slip dl {
-        display: grid;
-        grid-template-columns: 96px 1fr;
-        gap: 6px 10px;
-        margin: 0;
-        font-size: 14.5px;
-      }
-      .slip dt {
-        color: var(--muted);
-      }
-      .slip dd {
-        margin: 0;
-      }
-      .pin {
-        display: flex;
-        gap: 10px;
-        align-items: center;
-        margin-top: 16px;
-        padding-top: 14px;
-        border-top: 1px solid var(--line);
-        font-size: 14px;
-        color: var(--muted);
-      }
-      .pin i {
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background: var(--ink);
-        display: block;
-      }
-      .pin i.e {
-        background: transparent;
-        border: 2px solid var(--line);
-      }
-      .tlist {
-        display: grid;
-        gap: 0;
-      }
-      .titem {
-        padding: 20px 0;
-        border-top: 1px solid var(--line);
-      }
-      .titem:first-child {
-        border-top: 0;
-        padding-top: 0;
-      }
-      .titem h3 {
-        margin: 0 0 4px;
-        font-size: 19px;
-        letter-spacing: -0.01em;
-      }
-      .titem p {
-        margin: 0;
-        color: var(--muted);
-      }
+/* trust */
+.trust{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.slip{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:26px 24px 22px;box-shadow:var(--shadow);max-width:400px;margin:0 auto;width:100%}
+.slip::before{content:"";position:absolute;left:-1px;right:-1px;top:66px;border-top:2px dashed var(--line)}
+.notch{position:absolute;top:57px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.notch.l{left:-10px}.notch.r{right:-10px}
+.slip .head{display:flex;justify-content:space-between;align-items:center;height:28px;margin-bottom:32px;font-weight:700}
+.ref{font-size:clamp(28px,4.4vw,36px);font-weight:700;letter-spacing:.06em;text-align:center}
+.refsub{text-align:center;color:var(--muted);font-size:13.5px;margin-bottom:16px}
+.slip dl{display:grid;grid-template-columns:96px 1fr;gap:6px 10px;margin:0;font-size:14.5px}
+.slip dt{color:var(--muted)}.slip dd{margin:0}
+.pin{display:flex;gap:10px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.pin i{width:12px;height:12px;border-radius:50%;background:var(--ink);display:block}
+.pin i.e{background:transparent;border:2px solid var(--line)}
+.tlist{display:grid;gap:0}
+.titem{padding:20px 0;border-top:1px solid var(--line)}
+.titem:first-child{border-top:0;padding-top:0}
+.titem h3{margin:0 0 4px;font-size:19px;letter-spacing:-.01em}
+.titem p{margin:0;color:var(--muted)}
 
-      /* faq */
-      .faq {
-        max-width: 820px;
-      }
-      details {
-        border-top: 1px solid var(--line);
-        padding: 0;
-      }
-      details:last-child {
-        border-bottom: 1px solid var(--line);
-      }
-      summary {
-        list-style: none;
-        cursor: pointer;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 16px;
-        padding: 20px 0;
-        font-size: 18px;
-        font-weight: 600;
-        letter-spacing: -0.01em;
-      }
-      summary::-webkit-details-marker {
-        display: none;
-      }
-      summary::after {
-        content: "+";
-        font-size: 26px;
-        font-weight: 400;
-        color: var(--muted);
-        line-height: 1;
-        flex: none;
-      }
-      details[open] summary::after {
-        content: "–";
-      }
-      details p {
-        margin: 0 0 20px;
-        color: var(--muted);
-        max-width: 64ch;
-      }
+/* faq */
+.faq{max-width:820px}
+details{border-top:1px solid var(--line);padding:0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:18px;font-weight:600;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;font-weight:400;color:var(--muted);line-height:1;flex:none}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 20px;color:var(--muted);max-width:64ch}
 
-      /* final band */
-      .band {
-        background: var(--band);
-        color: var(--band-ink);
-        padding: 72px 0;
-        border-radius: 0;
-      }
-      .band .in {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 28px;
-        flex-wrap: wrap;
-      }
-      .band h2 {
-        margin: 0;
-        max-width: 20ch;
-      }
-      .band p {
-        margin: 10px 0 0;
-        opacity: 0.8;
-      }
-      .band .btn.ghost {
-        color: var(--band-ink);
-        border-color: rgba(231, 239, 243, 0.4);
-      }
-      .band .btn.ghost:hover {
-        background: rgba(231, 239, 243, 0.12);
-      }
-      .band .btn:not(.ghost) {
-        background: #fff;
-        color: #10222f;
-      }
+/* final band */
+.band{background:var(--band);color:var(--band-ink);padding:72px 0;border-radius:0}
+.band .in{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.band h2{margin:0;max-width:20ch}
+.band p{margin:10px 0 0;opacity:.8}
+.band .btn.ghost{color:var(--band-ink);border-color:rgba(231,239,243,.4)}
+.band .btn.ghost:hover{background:rgba(231,239,243,.12)}
+.band .btn:not(.ghost){background:#fff;color:#10222F}
 
-      footer {
-        padding: 40px 0 56px;
-        font-size: 14.5px;
-        color: var(--muted);
-      }
-      footer .fin {
-        display: flex;
-        justify-content: space-between;
-        gap: 24px;
-        flex-wrap: wrap;
-      }
-      footer a {
-        text-decoration: none;
-      }
-      footer a:hover {
-        color: var(--ink);
-        text-decoration: underline;
-      }
-      footer .fl {
-        display: flex;
-        gap: 22px;
-        flex-wrap: wrap;
-      }
-      .toast {
-        position: fixed;
-        left: 50%;
-        bottom: 24px;
-        transform: translate(-50%, 20px);
-        background: var(--ink);
-        color: var(--bg);
-        padding: 11px 18px;
-        border-radius: 12px;
-        font-weight: 500;
-        opacity: 0;
-        pointer-events: none;
-        transition: 0.2s;
-        z-index: 90;
-        max-width: calc(100% - 32px);
-      }
-      .toast.show {
-        opacity: 1;
-        transform: translate(-50%, 0);
-      }
+footer{padding:40px 0 56px;font-size:14.5px;color:var(--muted)}
+footer .fin{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
+footer .fl{display:flex;gap:22px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-weight:500;opacity:0;pointer-events:none;transition:.2s;z-index:90;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
-      /* scroll animation */
-      .progress {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 3px;
-        background: var(--action);
-        transform-origin: left;
-        transform: scaleX(0);
-        z-index: 60;
-        pointer-events: none;
-      }
-      .nav {
-        transition: box-shadow 0.25s;
-      }
-      .nav.scrolled {
-        box-shadow: 0 8px 28px rgba(16, 34, 47, 0.1);
-      }
-      .links a {
-        padding: 6px 0;
-        transition:
-          color 0.2s,
-          box-shadow 0.2s;
-      }
-      .links a.act {
-        color: var(--ink);
-        box-shadow: inset 0 -2px 0 var(--action);
-      }
-      .btn {
-        transition:
-          transform 0.15s,
-          filter 0.15s,
-          background 0.15s;
-      }
-      .btn:hover {
-        transform: translateY(-2px);
-      }
-      .js .rv {
-        opacity: 0;
-        transform: translateY(28px);
-        transition:
-          opacity 0.75s cubic-bezier(0.2, 0.7, 0.2, 1),
-          transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
-        transition-delay: var(--d, 0s);
-      }
-      .js .rv.left {
-        transform: translateX(-32px) translateY(10px);
-      }
-      .js .rv.right {
-        transform: translateX(32px) translateY(10px);
-      }
-      .js .rv.in {
-        opacity: 1;
-        transform: none;
-      }
-      .js .steps li::before {
-        transform: scale(0.5);
-        transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1)
-          calc(var(--d, 0s) + 0.1s);
-      }
-      .js .steps li.in::before {
-        transform: none;
-      }
-      .js .steps li::after {
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 0.8s ease calc(var(--d, 0s) + 0.35s);
-      }
-      .js .steps li.in::after {
-        transform: scaleX(1);
-      }
-      .js .slip {
-        transform: translateY(34px) rotate(-2.5deg);
-      }
-      .js .slip.in {
-        transform: none;
-      }
-      .pin i {
-        transition:
-          transform 0.4s cubic-bezier(0.3, 1.7, 0.5, 1),
-          opacity 0.3s;
-      }
-      .js .slip:not(.in) .pin i {
-        transform: scale(0);
-        opacity: 0;
-      }
-      .js .ticks li svg {
-        transform: scale(0);
-        transition: transform 0.45s cubic-bezier(0.3, 1.7, 0.5, 1)
-          calc(var(--d, 0s) + 0.35s);
-      }
-      .js .panel.in .ticks li svg {
-        transform: none;
-      }
-      details[open] p {
-        animation: fadeDown 0.35s ease both;
-      }
-      @keyframes fadeDown {
-        from {
-          opacity: 0;
-          transform: translateY(-8px);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
-      @media (max-width: 900px) {
-        .links {
-          display: none;
-        }
-        .hero {
-          grid-template-columns: 1fr;
-          gap: 36px;
-          padding-top: 44px;
-          padding-bottom: 56px;
-        }
-        section {
-          padding: 60px 0;
-        }
-        .problem {
-          padding-bottom: 60px;
-        }
-        .steps {
-          grid-template-columns: 1fr 1fr;
-          gap: 34px 18px;
-        }
-        .steps li::after {
-          display: none;
-        }
-        .two,
-        .trust {
-          grid-template-columns: 1fr;
-          gap: 28px;
-        }
-        .panel {
-          padding: 24px;
-        }
-        .band .in {
-          align-items: flex-start;
-        }
-      }
-      @media (max-width: 520px) {
-        .wrap {
-          padding: 0 18px;
-        }
-        .steps {
-          grid-template-columns: 1fr;
-        }
-        .navr .btn.ghost {
-          display: none;
-        }
-        .cta .btn {
-          width: 100%;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-        * {
-          animation: none !important;
-          transition: none !important;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="progress" id="bar" aria-hidden="true"></div>
-    <a class="skip" href="#how">Skip to content</a>
+/* scroll animation */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--action);transform-origin:left;transform:scaleX(0);z-index:60;pointer-events:none}
+.nav{transition:box-shadow .25s}
+.nav.scrolled{box-shadow:0 8px 28px rgba(16,34,47,.10)}
+.links a{padding:6px 0;transition:color .2s,box-shadow .2s}
+.links a.act{color:var(--ink);box-shadow:inset 0 -2px 0 var(--action)}
+.btn{transition:transform .15s,filter .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.left{transform:translateX(-32px) translateY(10px)}
+.js .rv.right{transform:translateX(32px) translateY(10px)}
+.js .rv.in{opacity:1;transform:none}
+.js .steps li::before{transform:scale(.5);transition:transform .5s cubic-bezier(.3,1.5,.5,1) calc(var(--d,0s) + .1s)}
+.js .steps li.in::before{transform:none}
+.js .steps li::after{transform:scaleX(0);transform-origin:left;transition:transform .8s ease calc(var(--d,0s) + .35s)}
+.js .steps li.in::after{transform:scaleX(1)}
+.js .slip{transform:translateY(34px) rotate(-2.5deg)}
+.js .slip.in{transform:none}
+.pin i{transition:transform .4s cubic-bezier(.3,1.7,.5,1),opacity .3s}
+.js .slip:not(.in) .pin i{transform:scale(0);opacity:0}
+.js .ticks li svg{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.7,.5,1) calc(var(--d,0s) + .35s)}
+.js .panel.in .ticks li svg{transform:none}
+details[open] p{animation:fadeDown .35s ease both}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (max-width:900px){
+  .links{display:none}
+  .hero{grid-template-columns:1fr;gap:36px;padding-top:44px;padding-bottom:56px}
+  section{padding:60px 0}.problem{padding-bottom:60px}
+  .steps{grid-template-columns:1fr 1fr;gap:34px 18px}
+  .steps li::after{display:none}
+  .two,.trust{grid-template-columns:1fr;gap:28px}
+  .panel{padding:24px}
+  .band .in{align-items:flex-start}
+}
+@media (max-width:520px){
+  .wrap{padding:0 18px}
+  .steps{grid-template-columns:1fr}
+  .navr .btn.ghost{display:none}
+  .cta .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="bar" aria-hidden="true"></div>
+<a class="skip" href="#how">Skip to content</a>
 
-    <header class="nav">
-      <div class="wrap navin">
-        <a class="brand" href="#top" aria-label="MedVault home">
-          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-            <rect
-              x="2"
-              y="9"
-              width="24"
-              height="10"
-              rx="5"
-              transform="rotate(-35 14 14)"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.4"
-            />
-            <path
-              d="M10.2 17.8l7.6-7.6"
-              stroke="currentColor"
-              stroke-width="2.4"
-              stroke-linecap="round"
-            />
-          </svg>
-          MedVault
-        </a>
-        <nav class="links" aria-label="Page sections">
-          <a href="#how">How it works</a><a href="#features">Features</a
-          ><a href="#trust">Trust and safety</a><a href="#faq">FAQ</a>
-        </nav>
-        <div class="navr">
-          <button
-            class="icon-btn"
-            id="themeBtn"
-            aria-label="Switch light or dark mode"
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-            </svg>
-          </button>
-          <button class="btn ghost sm" id="login">Log in</button>
-          <a class="btn sm" href="registration.html">Register</a>
-        </div>
+<header class="nav">
+  <div class="wrap navin">
+    <a class="brand" href="#top" aria-label="MedVault home">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="9" width="24" height="10" rx="5" transform="rotate(-35 14 14)" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10.2 17.8l7.6-7.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      MedVault
+    </a>
+    <nav class="links" aria-label="Page sections"><a href="#how">How it works</a><a href="#features">Features</a><a href="#trust">Trust and safety</a><a href="#faq">FAQ</a></nav>
+    <div class="navr">
+      <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="btn ghost sm" id="login">Log in</button>
+      <a class="btn sm" href="registration.html">Register</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero" id="top">
+  <div>
+    <p class="eyebrow">For hospitals and registered pharmacies</p>
+    <h1>Find the rare medicine your patient needs, in stock today.</h1>
+    <p class="lede">MedVault shows hospitals which verified pharmacies have a medicine available right now. Hold it for the patient, give them a one-time pickup code, and see exactly when each pharmacy last checked its stock.</p>
+    <div class="cta"><a class="btn big" href="registration.html#hospital">Register your hospital</a><a class="btn big ghost" href="registration.html#pharmacy">List your pharmacy</a></div>
+    <p class="fine">Every hospital and pharmacy is checked before it goes live.</p>
+  </div>
+
+  <div class="peek" role="img" aria-label="Example of the search results a hospital sees: three pharmacies with stock status, price, and when stock was last verified">
+    <div class="peek-top">
+      <div class="fake-search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Rilutek (riluzole) 50 mg tablets</div>
+      <div class="peek-sum"><span><b>3 pharmacies</b> have it</span><span>Nearest first</span></div>
+    </div>
+    <div class="prow ok"><div><div class="n">Greenfield Pharmacy</div><div class="s">12 Aba Road, GRA · Open until 22:00</div><div class="fresh"><span class="gauge f"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Verified 6 min ago</div></div><div class="r"><span class="pill ok">In stock</span><div class="s" style="margin-top:6px">12 units</div><div style="font-weight:600;margin-top:2px">₦48,000</div></div></div>
+    <div class="prow low"><div><div class="n">Garrison Medics</div><div class="s">45 Ikwerre Road · Open until 20:00</div><div class="fresh"><span class="gauge f"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Verified 1 h ago</div></div><div class="r"><span class="pill low">Low stock</span><div class="s" style="margin-top:6px">4 units</div><div style="font-weight:600;margin-top:2px">₦52,500</div></div></div>
+    <div class="prow ok"><div><div class="n">Riverside Dispensary</div><div class="s">7 Trans-Amadi Road · Open until 18:00</div><div class="fresh"><span class="gauge s"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="warn">Verified 11 h ago, call to confirm</span></div></div><div class="r"><span class="pill ok">In stock</span><div class="s" style="margin-top:6px">8 units</div><div style="font-weight:600;margin-top:2px">₦44,000</div></div></div>
+    <div class="peek-foot">Sample data. The bars show how recently the pharmacy confirmed its stock.</div>
+  </div>
+</div>
+
+<div class="wrap problem"><p>Rare medicines are hard to find. <span>Phoning pharmacies one by one takes hours a patient may not have.</span></p></div>
+
+<section id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2>From prescription to pickup in four steps</h2><p>Hospitals do the searching. Pharmacies keep their stock current. The patient only has to turn up with a code.</p></div>
+    <ol class="steps">
+      <li><h3>Search</h3><p>A doctor or pharmacy desk searches by brand or generic name and sees which verified pharmacies have it.</p></li>
+      <li><h3>Request a hold</h3><p>The hospital asks the pharmacy to hold the medicine for the patient. The price is locked when the hold is confirmed.</p></li>
+      <li><h3>Patient gets a code</h3><p>The patient receives a pickup reference and chooses a private PIN. Only they know it.</p></li>
+      <li><h3>Collect</h3><p>At the pharmacy, the code and PIN are checked along with photo ID. The code then expires and cannot be used again.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="features" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head"><h2>Built for the two sides of the counter</h2><p>One platform, with a view designed for hospitals and another for pharmacies.</p></div>
+    <div class="two">
+      <div class="panel" style="background:var(--bg)">
+        <div class="tag">For hospitals</div><h3>Know before the patient travels</h3><p>See availability, distance, price, and freshness in one list, then act on it.</p>
+        <ul class="ticks">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><div><b>Search by brand or generic name</b><span>Autocomplete understands both, with strength and form.</span></div></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><div><b>See how fresh each listing is</b><span>Every result shows when the pharmacy last verified its stock.</span></div></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><div><b>Hold it and track the request</b><span>Sent, Confirmed, Ready for pickup, in real time.</span></div></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><div><b>Issue a pickup code</b><span>Choose how long to hold it, and name a representative if the patient lives far away.</span></div></li>
+        </ul>
+        <a class="btn" href="registration.html#hospital">Register your hospital</a>
       </div>
-    </header>
-
-    <main>
-      <div class="wrap hero" id="top">
-        <div>
-          <p class="eyebrow">For hospitals and registered pharmacies</p>
-          <h1>Find the rare medicine your patient needs, in stock today.</h1>
-          <p class="lede">
-            MedVault shows hospitals which verified pharmacies have a medicine
-            available right now. Hold it for the patient, give them a one-time
-            pickup code, and see exactly when each pharmacy last checked its
-            stock.
-          </p>
-          <div class="cta">
-            <a class="btn big" href="registration.html#hospital"
-              >Register your hospital</a
-            ><a class="btn big ghost" href="registration.html#pharmacy"
-              >List your pharmacy</a
-            >
-          </div>
-          <p class="fine">
-            Every hospital and pharmacy is checked before it goes live.
-          </p>
-        </div>
-
-        <div
-          class="peek"
-          role="img"
-          aria-label="Example of the search results a hospital sees: three pharmacies with stock status, price, and when stock was last verified"
-        >
-          <div class="peek-top">
-            <div class="fake-search">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <circle cx="11" cy="11" r="7" />
-                <path d="M20 20l-3.5-3.5" /> </svg
-              >Rilutek (riluzole) 50 mg tablets
-            </div>
-            <div class="peek-sum">
-              <span><b>3 pharmacies</b> have it</span><span>Nearest first</span>
-            </div>
-          </div>
-          <div class="prow ok">
-            <div>
-              <div class="n">Greenfield Pharmacy</div>
-              <div class="s">12 Aba Road, GRA · Open until 22:00</div>
-              <div class="fresh">
-                <span class="gauge f"
-                  ><i class="on"></i><i class="on"></i><i class="on"></i
-                  ><i class="on"></i><i class="on"></i></span
-                >Verified 6 min ago
-              </div>
-            </div>
-            <div class="r">
-              <span class="pill ok">In stock</span>
-              <div class="s" style="margin-top: 6px">12 units</div>
-              <div style="font-weight: 600; margin-top: 2px">₦48,000</div>
-            </div>
-          </div>
-          <div class="prow low">
-            <div>
-              <div class="n">Garrison Medics</div>
-              <div class="s">45 Ikwerre Road · Open until 20:00</div>
-              <div class="fresh">
-                <span class="gauge f"
-                  ><i class="on"></i><i class="on"></i><i class="on"></i
-                  ><i class="on"></i><i></i></span
-                >Verified 1 h ago
-              </div>
-            </div>
-            <div class="r">
-              <span class="pill low">Low stock</span>
-              <div class="s" style="margin-top: 6px">4 units</div>
-              <div style="font-weight: 600; margin-top: 2px">₦52,500</div>
-            </div>
-          </div>
-          <div class="prow ok">
-            <div>
-              <div class="n">Riverside Dispensary</div>
-              <div class="s">7 Trans-Amadi Road · Open until 18:00</div>
-              <div class="fresh">
-                <span class="gauge s"
-                  ><i class="on"></i><i class="on"></i><i></i><i></i
-                  ><i></i></span
-                ><span class="warn">Verified 11 h ago, call to confirm</span>
-              </div>
-            </div>
-            <div class="r">
-              <span class="pill ok">In stock</span>
-              <div class="s" style="margin-top: 6px">8 units</div>
-              <div style="font-weight: 600; margin-top: 2px">₦44,000</div>
-            </div>
-          </div>
-          <div class="peek-foot">
-            Sample data. The bars show how recently the pharmacy confirmed its
-            stock.
-          </div>
-        </div>
+      <div class="panel" style="background:var(--bg)">
+        <div class="tag">For pharmacies</div><h3>Be found by the hospitals that need you</h3><p>List what you stock in minutes and keep it accurate with very little effort.</p>
+        <ul class="ticks">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><div><b>Edit stock inline</b><span>Change a quantity or price in the table. It is verified the moment you save.</span></div></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><div><b>Upload a CSV or scan a barcode</b><span>Update many items at once, with a preview before anything changes.</span></div></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><div><b>Respond to hold requests</b><span>Confirm, mark ready, or decline with a reason, so the hospital can look elsewhere.</span></div></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><div><b>Get a verified badge</b><span>Once your licences are checked, hospitals see that you are a verified pharmacy.</span></div></li>
+        </ul>
+        <a class="btn" href="registration.html#pharmacy">List your pharmacy</a>
       </div>
+    </div>
+  </div>
+</section>
 
-      <div class="wrap problem">
-        <p>
-          Rare medicines are hard to find.
-          <span
-            >Phoning pharmacies one by one takes hours a patient may not
-            have.</span
-          >
-        </p>
+<section id="trust">
+  <div class="wrap trust">
+    <div class="slip" role="img" aria-label="Example pickup slip with reference code RX-7K4M-92 and a patient PIN">
+      <span class="notch l"></span><span class="notch r"></span>
+      <div class="head"><span>Pickup slip</span><span class="pill ok">Active</span></div>
+      <div class="ref">RX-7K4M-92</div><div class="refsub">Reference code</div>
+      <dl><dt>Medicine</dt><dd>Rilutek 50 mg × 1</dd><dt>Pharmacy</dt><dd>Greenfield Pharmacy</dd><dt>Collect by</dt><dd>Tomorrow, 18:00</dd><dt>Collector</dt><dd>Patient or named representative, with photo ID</dd></dl>
+      <div class="pin"><span>Patient PIN</span><i></i><i></i><i></i><i></i><i class="e"></i><i class="e"></i></div>
+    </div>
+    <div>
+      <div class="sec-head" style="margin-bottom:28px"><h2>Trust is part of the design</h2><p>Medicine is not a place for guesswork. Every step is checked and recorded.</p></div>
+      <div class="tlist">
+        <div class="titem"><h3>Licence-checked organisations</h3><p>Hospitals and pharmacies submit their licences. Our team checks them against the official record before anyone goes live, and expired licences cannot be approved.</p></div>
+        <div class="titem"><h3>One-time codes with a private PIN</h3><p>A pickup needs the reference code, the patient's own PIN, and photo ID. After three wrong PINs the code locks, and once collected it expires.</p></div>
+        <div class="titem"><h3>Honest, visible freshness</h3><p>Old stock figures are the biggest risk, so every listing shows when it was verified. Anything older than six hours is flagged "call to confirm".</p></div>
+        <div class="titem"><h3>A record of every request</h3><p>Holds, confirmations, and pickups are logged, so any request can be traced afterwards.</p></div>
       </div>
+    </div>
+  </div>
+</section>
 
-      <section id="how" style="padding-top: 0">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2>From prescription to pickup in four steps</h2>
-            <p>
-              Hospitals do the searching. Pharmacies keep their stock current.
-              The patient only has to turn up with a code.
-            </p>
-          </div>
-          <ol class="steps">
-            <li>
-              <h3>Search</h3>
-              <p>
-                A doctor or pharmacy desk searches by brand or generic name and
-                sees which verified pharmacies have it.
-              </p>
-            </li>
-            <li>
-              <h3>Request a hold</h3>
-              <p>
-                The hospital asks the pharmacy to hold the medicine for the
-                patient. The price is locked when the hold is confirmed.
-              </p>
-            </li>
-            <li>
-              <h3>Patient gets a code</h3>
-              <p>
-                The patient receives a pickup reference and chooses a private
-                PIN. Only they know it.
-              </p>
-            </li>
-            <li>
-              <h3>Collect</h3>
-              <p>
-                At the pharmacy, the code and PIN are checked along with photo
-                ID. The code then expires and cannot be used again.
-              </p>
-            </li>
-          </ol>
-        </div>
-      </section>
+<section id="faq" style="background:var(--surface);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head"><h2>Questions we expect</h2></div>
+    <div class="faq">
+      <details><summary>Who can use MedVault?</summary><p>Licensed hospitals and clinics can search and request holds. Licensed pharmacies can list stock and respond to requests. Patients do not need an account. They receive a code and collect their medicine.</p></details>
+      <details><summary>What do I need to register?</summary><p>Hospitals provide their facility registration certificate, the medical director’s MDCN details and a CAC number. Pharmacies provide their PCN premises licence, the superintendent pharmacist’s PCN licence and a CAC number. We provide simple forms to fill in and send with copies of your official documents.</p></details>
+      <details><summary>How long does approval take?</summary><p>We aim to review registrations within one to two working days. If something is unclear, such as a blurred document, we ask you for it and the review continues once you send it.</p></details>
+      <details><summary>Does MedVault handle payment?</summary><p>Not at the moment. The price is shown and locked when a hold is confirmed, and the hospital settles billing with the patient as it does today. Payments may be added later.</p></details>
+      <details><summary>What if the patient forgets their PIN, or cannot travel?</summary><p>The hospital can reset the PIN. The hospital can also name a representative, such as a relative, who collects the medicine with their own photo ID and the code.</p></details>
+      <details><summary>What if a pharmacy runs out after I request a hold?</summary><p>The pharmacy can decline the request and give a reason, and the listing updates. The hospital is told straight away and can choose another pharmacy.</p></details>
+    </div>
+  </div>
+</section>
 
-      <section
-        id="features"
-        style="
-          background: var(--surface);
-          border-top: 1px solid var(--line);
-          border-bottom: 1px solid var(--line);
-        "
-      >
-        <div class="wrap">
-          <div class="sec-head">
-            <h2>Built for the two sides of the counter</h2>
-            <p>
-              One platform, with a view designed for hospitals and another for
-              pharmacies.
-            </p>
-          </div>
-          <div class="two">
-            <div class="panel" style="background: var(--bg)">
-              <div class="tag">For hospitals</div>
-              <h3>Know before the patient travels</h3>
-              <p>
-                See availability, distance, price, and freshness in one list,
-                then act on it.
-              </p>
-              <ul class="ticks">
-                <li>
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="3"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12.5l4.5 4.5L19 7" />
-                  </svg>
-                  <div>
-                    <b>Search by brand or generic name</b
-                    ><span
-                      >Autocomplete understands both, with strength and
-                      form.</span
-                    >
-                  </div>
-                </li>
-                <li>
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="3"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12.5l4.5 4.5L19 7" />
-                  </svg>
-                  <div>
-                    <b>See how fresh each listing is</b
-                    ><span
-                      >Every result shows when the pharmacy last verified its
-                      stock.</span
-                    >
-                  </div>
-                </li>
-                <li>
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="3"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12.5l4.5 4.5L19 7" />
-                  </svg>
-                  <div>
-                    <b>Hold it and track the request</b
-                    ><span
-                      >Sent, Confirmed, Ready for pickup, in real time.</span
-                    >
-                  </div>
-                </li>
-                <li>
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="3"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12.5l4.5 4.5L19 7" />
-                  </svg>
-                  <div>
-                    <b>Issue a pickup code</b
-                    ><span
-                      >Choose how long to hold it, and name a representative if
-                      the patient lives far away.</span
-                    >
-                  </div>
-                </li>
-              </ul>
-              <a class="btn" href="registration.html#hospital"
-                >Register your hospital</a
-              >
-            </div>
-            <div class="panel" style="background: var(--bg)">
-              <div class="tag">For pharmacies</div>
-              <h3>Be found by the hospitals that need you</h3>
-              <p>
-                List what you stock in minutes and keep it accurate with very
-                little effort.
-              </p>
-              <ul class="ticks">
-                <li>
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="3"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12.5l4.5 4.5L19 7" />
-                  </svg>
-                  <div>
-                    <b>Edit stock inline</b
-                    ><span
-                      >Change a quantity or price in the table. It is verified
-                      the moment you save.</span
-                    >
-                  </div>
-                </li>
-                <li>
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="3"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12.5l4.5 4.5L19 7" />
-                  </svg>
-                  <div>
-                    <b>Upload a CSV or scan a barcode</b
-                    ><span
-                      >Update many items at once, with a preview before anything
-                      changes.</span
-                    >
-                  </div>
-                </li>
-                <li>
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="3"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12.5l4.5 4.5L19 7" />
-                  </svg>
-                  <div>
-                    <b>Respond to hold requests</b
-                    ><span
-                      >Confirm, mark ready, or decline with a reason, so the
-                      hospital can look elsewhere.</span
-                    >
-                  </div>
-                </li>
-                <li>
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="3"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12.5l4.5 4.5L19 7" />
-                  </svg>
-                  <div>
-                    <b>Get a verified badge</b
-                    ><span
-                      >Once your licences are checked, hospitals see that you
-                      are a verified pharmacy.</span
-                    >
-                  </div>
-                </li>
-              </ul>
-              <a class="btn" href="registration.html#pharmacy"
-                >List your pharmacy</a
-              >
-            </div>
-          </div>
-        </div>
-      </section>
+<div class="band">
+  <div class="wrap in">
+    <div><h2>Ready to get started?</h2><p>Registration takes about five minutes. You will need your licence documents.</p></div>
+    <div class="cta"><a class="btn big" href="registration.html#hospital">Register your hospital</a><a class="btn big ghost" href="registration.html#pharmacy">List your pharmacy</a></div>
+  </div>
+</div>
+</main>
 
-      <section id="trust">
-        <div class="wrap trust">
-          <div
-            class="slip"
-            role="img"
-            aria-label="Example pickup slip with reference code RX-7K4M-92 and a patient PIN"
-          >
-            <span class="notch l"></span><span class="notch r"></span>
-            <div class="head">
-              <span>Pickup slip</span><span class="pill ok">Active</span>
-            </div>
-            <div class="ref">RX-7K4M-92</div>
-            <div class="refsub">Reference code</div>
-            <dl>
-              <dt>Medicine</dt>
-              <dd>Rilutek 50 mg × 1</dd>
-              <dt>Pharmacy</dt>
-              <dd>Greenfield Pharmacy</dd>
-              <dt>Collect by</dt>
-              <dd>Tomorrow, 18:00</dd>
-              <dt>Collector</dt>
-              <dd>Patient or named representative, with photo ID</dd>
-            </dl>
-            <div class="pin">
-              <span>Patient PIN</span><i></i><i></i><i></i><i></i
-              ><i class="e"></i><i class="e"></i>
-            </div>
-          </div>
-          <div>
-            <div class="sec-head" style="margin-bottom: 28px">
-              <h2>Trust is part of the design</h2>
-              <p>
-                Medicine is not a place for guesswork. Every step is checked and
-                recorded.
-              </p>
-            </div>
-            <div class="tlist">
-              <div class="titem">
-                <h3>Licence-checked organisations</h3>
-                <p>
-                  Hospitals and pharmacies submit their licences. Our team
-                  checks them against the official record before anyone goes
-                  live, and expired licences cannot be approved.
-                </p>
-              </div>
-              <div class="titem">
-                <h3>One-time codes with a private PIN</h3>
-                <p>
-                  A pickup needs the reference code, the patient's own PIN, and
-                  photo ID. After three wrong PINs the code locks, and once
-                  collected it expires.
-                </p>
-              </div>
-              <div class="titem">
-                <h3>Honest, visible freshness</h3>
-                <p>
-                  Old stock figures are the biggest risk, so every listing shows
-                  when it was verified. Anything older than six hours is flagged
-                  "call to confirm".
-                </p>
-              </div>
-              <div class="titem">
-                <h3>A record of every request</h3>
-                <p>
-                  Holds, confirmations, and pickups are logged, so any request
-                  can be traced afterwards.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+<footer>
+  <div class="wrap fin">
+    <div><b style="color:var(--ink)">MedVault</b><br>Finding rare medicines, faster. Connecting hospitals to verified pharmacies across Nigeria.</div>
+    <div class="fl"><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="registration.html">Register</a><a href="status.html">Check status</a><a href="admin.html">Admin</a><a href="mailto:support@medvault.ng">support@medvault.ng</a></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
 
-      <section
-        id="faq"
-        style="background: var(--surface); border-top: 1px solid var(--line)"
-      >
-        <div class="wrap">
-          <div class="sec-head"><h2>Questions we expect</h2></div>
-          <div class="faq">
-            <details>
-              <summary>Who can use MedVault?</summary>
-              <p>
-                Licensed hospitals and clinics can search and request holds.
-                Licensed pharmacies can list stock and respond to requests.
-                Patients do not need an account. They receive a code and collect
-                their medicine.
-              </p>
-            </details>
-            <details>
-              <summary>What do I need to register?</summary>
-              <p>
-                Hospitals provide their facility registration certificate, the
-                medical director’s MDCN details and a CAC number. Pharmacies
-                provide their PCN premises licence, the superintendent
-                pharmacist’s PCN licence and a CAC number. We provide simple
-                forms to fill in and send with copies of your official
-                documents.
-              </p>
-            </details>
-            <details>
-              <summary>How long does approval take?</summary>
-              <p>
-                We aim to review registrations within one to two working days.
-                If something is unclear, such as a blurred document, we ask you
-                for it and the review continues once you send it.
-              </p>
-            </details>
-            <details>
-              <summary>Does MedVault handle payment?</summary>
-              <p>
-                Not at the moment. The price is shown and locked when a hold is
-                confirmed, and the hospital settles billing with the patient as
-                it does today. Payments may be added later.
-              </p>
-            </details>
-            <details>
-              <summary>
-                What if the patient forgets their PIN, or cannot travel?
-              </summary>
-              <p>
-                The hospital can reset the PIN. The hospital can also name a
-                representative, such as a relative, who collects the medicine
-                with their own photo ID and the code.
-              </p>
-            </details>
-            <details>
-              <summary>
-                What if a pharmacy runs out after I request a hold?
-              </summary>
-              <p>
-                The pharmacy can decline the request and give a reason, and the
-                listing updates. The hospital is told straight away and can
-                choose another pharmacy.
-              </p>
-            </details>
-          </div>
-        </div>
-      </section>
+<script>
+const $=s=>document.querySelector(s);
+let savedTheme=null;try{savedTheme=localStorage.getItem('mv:theme')}catch(e){}
+document.documentElement.dataset.theme=savedTheme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+$('#themeBtn').onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('mv:theme',d.dataset.theme)}catch(e){}};
+$('#login').onclick=()=>{location.href='login.html'};
 
-      <div class="band">
-        <div class="wrap in">
-          <div>
-            <h2>Ready to get started?</h2>
-            <p>
-              Registration takes about five minutes. You will need your licence
-              documents.
-            </p>
-          </div>
-          <div class="cta">
-            <a class="btn big" href="registration.html#hospital"
-              >Register your hospital</a
-            ><a class="btn big ghost" href="registration.html#pharmacy"
-              >List your pharmacy</a
-            >
-          </div>
-        </div>
-      </div>
-    </main>
+/* scroll animation: reveal things as they come into view */
+(function(){
+  if(!document.documentElement.classList.contains('js'))return;
+  const add=(sel,cls,step,start)=>document.querySelectorAll(sel).forEach((e,i)=>{
+    e.classList.add('rv');(cls||'').split(' ').filter(Boolean).forEach(c=>e.classList.add(c));
+    e.style.setProperty('--d',((start||0)+i*(step||0)).toFixed(2)+'s');});
+  add('.hero > div:first-child > *','',.09,0);
+  add('.peek','right',0,.25);
+  add('.problem p');
+  add('.sec-head');
+  add('.steps li','',.14,.1);
+  add('.panel','',.14,0);
+  add('.ticks li','',.07,.15);
+  add('.slip','left');
+  add('.titem','',.1,.1);
+  add('details','',.06);
+  add('.band .in > *','',.12);
+  const els=[...document.querySelectorAll('.rv')];
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const t=e.target;t.classList.add('in');io.unobserve(t);
+    if(t.classList.contains('slip'))t.querySelectorAll('.pin i').forEach((d,i)=>d.style.transitionDelay=(.55+i*.12)+'s');
+  }),{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(e=>io.observe(e));
+  /* the pin dots need their delays set before the slip appears */
+  document.querySelectorAll('.slip .pin i').forEach((d,i)=>d.style.transitionDelay=(.55+i*.12)+'s');
+})();
 
-    <footer>
-      <div class="wrap fin">
-        <div>
-          <b style="color: var(--ink)">MedVault</b><br />Finding rare medicines,
-          faster. Connecting hospitals to verified pharmacies across Nigeria.
-        </div>
-        <div class="fl">
-          <a href="#how">How it works</a><a href="#faq">FAQ</a
-          ><a href="registration.html">Register</a
-          ><a href="status.html">Check status</a><a href="admin.html">Admin</a
-          ><a href="mailto:support@medvault.ng">support@medvault.ng</a>
-        </div>
-      </div>
-    </footer>
-    <div class="toast" id="toast" role="status"></div>
-
-    <script>
-      const $ = (s) => document.querySelector(s);
-      let savedTheme = null;
-      try {
-        savedTheme = localStorage.getItem("mv:theme");
-      } catch (e) {}
-      document.documentElement.dataset.theme =
-        savedTheme ||
-        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      $("#themeBtn").onclick = () => {
-        const d = document.documentElement;
-        d.dataset.theme = d.dataset.theme === "dark" ? "light" : "dark";
-        try {
-          localStorage.setItem("mv:theme", d.dataset.theme);
-        } catch (e) {}
-      };
-      $("#login").onclick = () => {
-        const t = $("#toast");
-        t.textContent = "The log in screen is part of the next build stage.";
-        t.classList.add("show");
-        clearTimeout(window._t);
-        window._t = setTimeout(() => t.classList.remove("show"), 2800);
-      };
-
-      /* scroll animation: reveal things as they come into view */
-      (function () {
-        if (!document.documentElement.classList.contains("js")) return;
-        const add = (sel, cls, step, start) =>
-          document.querySelectorAll(sel).forEach((e, i) => {
-            e.classList.add("rv");
-            (cls || "")
-              .split(" ")
-              .filter(Boolean)
-              .forEach((c) => e.classList.add(c));
-            e.style.setProperty(
-              "--d",
-              ((start || 0) + i * (step || 0)).toFixed(2) + "s",
-            );
-          });
-        add(".hero > div:first-child > *", "", 0.09, 0);
-        add(".peek", "right", 0, 0.25);
-        add(".problem p");
-        add(".sec-head");
-        add(".steps li", "", 0.14, 0.1);
-        add(".panel", "", 0.14, 0);
-        add(".ticks li", "", 0.07, 0.15);
-        add(".slip", "left");
-        add(".titem", "", 0.1, 0.1);
-        add("details", "", 0.06);
-        add(".band .in > *", "", 0.12);
-        const els = [...document.querySelectorAll(".rv")];
-        if (!("IntersectionObserver" in window)) {
-          els.forEach((e) => e.classList.add("in"));
-          return;
-        }
-        const io = new IntersectionObserver(
-          (es) =>
-            es.forEach((e) => {
-              if (!e.isIntersecting) return;
-              const t = e.target;
-              t.classList.add("in");
-              io.unobserve(t);
-              if (t.classList.contains("slip"))
-                t.querySelectorAll(".pin i").forEach(
-                  (d, i) => (d.style.transitionDelay = 0.55 + i * 0.12 + "s"),
-                );
-            }),
-          { threshold: 0.14, rootMargin: "0px 0px -6% 0px" },
-        );
-        els.forEach((e) => io.observe(e));
-        /* the pin dots need their delays set before the slip appears */
-        document
-          .querySelectorAll(".slip .pin i")
-          .forEach((d, i) => (d.style.transitionDelay = 0.55 + i * 0.12 + "s"));
-      })();
-
-      /* progress bar, header shadow, and highlighting the current section in the menu */
-      (function () {
-        const bar = $("#bar"),
-          nav = document.querySelector(".nav");
-        let tick = false;
-        function upd() {
-          const h = document.documentElement,
-            max = h.scrollHeight - h.clientHeight;
-          bar.style.transform =
-            "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
-          nav.classList.toggle("scrolled", window.scrollY > 8);
-          tick = false;
-        }
-        addEventListener(
-          "scroll",
-          () => {
-            if (!tick) {
-              tick = true;
-              requestAnimationFrame(upd);
-            }
-          },
-          { passive: true },
-        );
-        upd();
-        if (!("IntersectionObserver" in window)) return;
-        const links = [...document.querySelectorAll(".links a")];
-        const so = new IntersectionObserver(
-          (es) =>
-            es.forEach((e) => {
-              if (e.isIntersecting) {
-                links.forEach((a) =>
-                  a.classList.toggle(
-                    "act",
-                    a.getAttribute("href") === "#" + e.target.id,
-                  ),
-                );
-              }
-            }),
-          { rootMargin: "-45% 0px -50% 0px" },
-        );
-        ["how", "features", "trust", "faq"].forEach((id) => {
-          const e = document.getElementById(id);
-          e && so.observe(e);
-        });
-      })();
-    </script>
-  </body>
+/* progress bar, header shadow, and highlighting the current section in the menu */
+(function(){
+  const bar=$('#bar'),nav=document.querySelector('.nav');let tick=false;
+  function upd(){
+    const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    bar.style.transform='scaleX('+(max>0?Math.min(1,window.scrollY/max):0)+')';
+    nav.classList.toggle('scrolled',window.scrollY>8);tick=false;
+  }
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
+  if(!('IntersectionObserver' in window))return;
+  const links=[...document.querySelectorAll('.links a')];
+  const so=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){links.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id))}
+  }),{rootMargin:'-45% 0px -50% 0px'});
+  ['how','features','trust','faq'].forEach(id=>{const e=document.getElementById(id);e&&so.observe(e)});
+})();
+</script>
+</body>
 </html>
