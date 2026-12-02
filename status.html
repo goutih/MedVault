@@ -1,64 +1,131 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Verification status – MedVault</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Verification status – MedVault</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav">
-  <div class="wrap navin">
-    <a class="brand" href="index.html" aria-label="MedVault home">
-      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="9" width="24" height="10" rx="5" transform="rotate(-35 14 14)" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10.2 17.8l7.6-7.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-      MedVault
-    </a>
-    <div class="navr">
-      <span class="muted hide-sm">Need help?</span>
-      <a href="mailto:support@medvault.ng">support@medvault.ng</a>
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-    </div>
-  </div>
-</header>
-
-<main id="main" class="page">
-  <div class="wrap center">
-    <!-- shown when there is no reference in the URL or it can't be found -->
-    <section id="lookup" class="card slim stack" hidden aria-labelledby="lookupTitle">
-      <div>
-        <h1 class="page-title" id="lookupTitle">Check your verification status</h1>
-        <p class="page-sub">Enter the reference you received when you registered. It looks like <span class="ref">MV-7K4M92</span>.</p>
-      </div>
-      <form id="lookupForm" class="stack" novalidate>
-        <div class="field">
-          <label for="refInput">Registration reference</label>
-          <div class="lookup">
-            <input class="input" id="refInput" placeholder="MV-XXXXXX" autocomplete="off" aria-describedby="refError" style="text-transform:uppercase">
-            <button class="btn" type="submit">Check status</button>
-          </div>
-          <span class="error" id="refError" hidden></span>
+    <header class="nav">
+      <div class="wrap navin">
+        <a class="brand" href="index.html" aria-label="MedVault home">
+          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+            <rect
+              x="2"
+              y="9"
+              width="24"
+              height="10"
+              rx="5"
+              transform="rotate(-35 14 14)"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+            />
+            <path
+              d="M10.2 17.8l7.6-7.6"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+          </svg>
+          MedVault
+        </a>
+        <div class="navr">
+          <span class="muted hide-sm">Need help?</span>
+          <a href="mailto:support@medvault.ng">support@medvault.ng</a>
+          <button
+            class="icon-btn"
+            id="themeBtn"
+            type="button"
+            aria-label="Switch light or dark mode"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+          </button>
         </div>
-      </form>
-      <p class="muted" style="margin:0;font-size:14px">Not registered yet? <a href="registration.html">Register your hospital or pharmacy</a>.</p>
-    </section>
+      </div>
+    </header>
 
-    <!-- filled in by status.js -->
-    <section id="statusCard" class="card slim stack" hidden aria-live="polite"></section>
-  </div>
-</main>
+    <main id="main" class="page">
+      <div class="wrap center">
+        <!-- shown when there is no reference in the URL or it can't be found -->
+        <section
+          id="lookup"
+          class="card slim stack"
+          hidden
+          aria-labelledby="lookupTitle"
+        >
+          <div>
+            <h1 class="page-title" id="lookupTitle">
+              Check your verification status
+            </h1>
+            <p class="page-sub">
+              Enter the reference you received when you registered. It looks
+              like <span class="ref">MV-7K4M92</span>.
+            </p>
+          </div>
+          <form id="lookupForm" class="stack" novalidate>
+            <div class="field">
+              <label for="refInput">Registration reference</label>
+              <div class="lookup">
+                <input
+                  class="input"
+                  id="refInput"
+                  placeholder="MV-XXXXXX"
+                  autocomplete="off"
+                  aria-describedby="refError"
+                  style="text-transform: uppercase"
+                />
+                <button class="btn" type="submit">Check status</button>
+              </div>
+              <span class="error" id="refError" hidden></span>
+            </div>
+          </form>
+          <p class="muted" style="margin: 0; font-size: 14px">
+            Not registered yet?
+            <a href="registration.html">Register your hospital or pharmacy</a>.
+          </p>
+        </section>
 
-<footer>
-  <div class="wrap"><span>© MedVault · Connecting hospitals to verified pharmacies</span><a href="registration.html">Register</a></div>
-</footer>
+        <!-- filled in by status.js -->
+        <section
+          id="statusCard"
+          class="card slim stack"
+          hidden
+          aria-live="polite"
+        ></section>
+      </div>
+    </main>
 
-<script src="assets/js/config.js"></script>
-<script src="assets/js/store.js"></script>
-<script src="assets/js/ui.js"></script>
-<script src="assets/js/status.js"></script>
-</body>
+    <footer>
+      <div class="wrap">
+        <span>© MedVault · Connecting hospitals to verified pharmacies</span
+        ><a href="registration.html">Register</a>
+      </div>
+    </footer>
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/store.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/status.js"></script>
+  </body>
 </html>
