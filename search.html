@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search medicines – MedVault</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+
+<header class="nav">
+  <div class="wrap navin">
+    <a class="brand" href="index.html" aria-label="MedVault home">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="9" width="24" height="10" rx="5" transform="rotate(-35 14 14)" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10.2 17.8l7.6-7.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      MedVault
+    </a>
+    <div class="nav-actions">
+      <button class="basket-btn" id="basketBtn" type="button" aria-haspopup="dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>
+        <span class="t">Basket</span><span class="badge" id="basketCount" hidden>0</span>
+      </button>
+      <span id="navUser" class="row-center" style="gap:12px"></span>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="page" style="padding-top:36px">
+  <div class="wrap stack" style="gap:24px">
+    <section class="search-hero">
+      <div>
+        <h1 class="page-title" id="title" tabindex="-1">Find a medicine in stock</h1>
+        <p class="page-sub">Search verified pharmacies and compare price and availability. You don’t need an account to browse. You only log in when you reserve.</p>
+      </div>
+      <form class="search-bar" id="searchForm" role="search">
+        <label class="sr-only" for="q">Medicine name</label>
+        <input class="input" id="q" type="search" placeholder="Search by brand or generic name, e.g. insulin glargine" autocomplete="off">
+        <label class="sr-only" for="state">State</label>
+        <select class="input" id="state"></select>
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <div class="suggest" id="suggest" hidden></div>
+    </section>
+
+    <div class="filters">
+      <p class="res-count" id="count" aria-live="polite"></p>
+      <div class="row-center" style="gap:18px">
+        <label class="check"><input type="checkbox" id="recent"> Confirmed in the last 6 hours only</label>
+        <label class="sr-only" for="sort">Sort listings</label>
+        <select class="input" id="sort">
+          <option value="fresh">Most recently confirmed</option>
+          <option value="price">Lowest price</option>
+          <option value="qty">Most available</option>
+        </select>
+      </div>
+    </div>
+
+    <section id="results" class="stack" style="gap:18px" tabindex="-1"></section>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© MedVault · Connecting hospitals to verified pharmacies</span><a href="registration.html">Register your hospital</a></div></footer>
+
+<!-- Basket -->
+<dialog id="basketDlg" aria-labelledby="basketTitle" style="width:min(720px,calc(100% - 32px))">
+  <div class="dlg">
+    <div class="dlg-head"><div><h2 id="basketTitle">Your basket</h2><p>Each pharmacy is reserved separately because you collect from one place at a time.</p></div>
+      <button class="icon-btn" type="button" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="dlg-body" id="basketBody"></div>
+  </div>
+</dialog>
+
+<!-- Log in gate -->
+<dialog id="gateDlg" aria-labelledby="gateTitle" style="width:min(480px,calc(100% - 32px))">
+  <div class="dlg">
+    <div class="dlg-head"><div><h2 id="gateTitle">Log in to reserve</h2><p id="gateText"></p></div></div>
+    <div class="dlg-foot" style="border-top:0;justify-content:flex-end" id="gateActions"></div>
+  </div>
+</dialog>
+
+<!-- Reserve -->
+<dialog id="coDlg" aria-labelledby="coTitle">
+  <div class="dlg" id="coBody"></div>
+</dialog>
+
+<!-- My reservations -->
+<dialog id="holdsDlg" aria-labelledby="holdsTitle" style="width:min(680px,calc(100% - 32px))">
+  <div class="dlg">
+    <div class="dlg-head"><div><h2 id="holdsTitle">My reservations</h2><p>Reservations placed by your hospital.</p></div>
+      <button class="icon-btn" type="button" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="dlg-body" id="holdsBody"></div>
+  </div>
+</dialog>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/search.js"></script>
+</body>
+</html>
