@@ -10,6 +10,7 @@ import { apiLimiter } from './middleware/rateLimit.js'
 import holdRoutes from './routes/hold.routes.js'
 import staffRoutes from './routes/staff.routes.js'
 import stockRoutes from './routes/stock.routes.js'
+import profileRoutes from './routes/profile.routes.js'
 import cors from 'cors'
 
 const app = express()
@@ -31,6 +32,7 @@ app.use('/api/organisation', organisationRoutes)
 app.use('/api/holds', holdRoutes)
 app.use('/api/staff', staffRoutes)
 app.use('/api/stock', stockRoutes)
+app.use('/api/profile', profileRoutes)
 
 
 // Catch-all so errors always come back as JSON
