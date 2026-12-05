@@ -23,11 +23,10 @@ const stockItemSchema = new mongoose.Schema(
   { timestamps: true }
 )
 
-stockItemSchema.pre('validate', function (next) {
+stockItemSchema.pre('validate', function () {
   this.matchKey = [this.genericName, this.brandName, this.strength, this.form]
     .map((v) => (v || '').trim().toLowerCase())
     .join('|')
-  next()
 })
 
 // One listing per medicine per pharmacy
