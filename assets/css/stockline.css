@@ -1,0 +1,450 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap");
+/* =========================================================
+   MedVault – Stockline look (loads after the page styles)
+   Teal bar with a dark tab, heavy gradient headlines,
+   bracketed intro text, navy buttons.
+   ========================================================= */
+:root {
+  --teal: #5eecd2;
+  --teal-d: #3da39b;
+  --navy: #12303f;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --ink: #12303f;
+  --muted: #4d6573;
+  --line: #cfdce2;
+  --action: #12303f;
+  --action-ink: #ffffff;
+  --sel: #e3faf5;
+  --fresh: #2fa597;
+  --band: #12303f;
+  --band-ink: #eaf6f4;
+  --radius: 10px;
+  --panel: #12303f;
+  --panel-ink: #eaf6f4;
+  --grad: linear-gradient(90deg, #12303f 30%, #3da39b 100%);
+}
+[data-theme="dark"] {
+  --bg: #0b1c25;
+  --surface: #102833;
+  --ink: #eaf6f4;
+  --muted: #9db5be;
+  --line: #23424f;
+  --action: #5eecd2;
+  --action-ink: #0b1c25;
+  --sel: #14403f;
+  --fresh: #5eecd2;
+  --band: #102833;
+  --navy: #eaf6f4;
+  --grad: linear-gradient(90deg, #eaf6f4 30%, #5eecd2 100%);
+}
+body {
+  font-family: "Inter Tight", "Instrument Sans", system-ui, sans-serif;
+  background: var(--bg);
+}
+a {
+  color: var(--navy);
+}
+[data-theme="dark"] a {
+  color: var(--teal);
+}
+:focus-visible {
+  outline-color: var(--teal-d);
+}
+
+/* ---- teal bar + dark tab ---- */
+.nav {
+  background: var(--bg);
+  border: 0;
+  backdrop-filter: none;
+  padding-top: 22px;
+}
+.nav > .wrap {
+  position: relative;
+}
+.nav > .wrap::before {
+  content: "";
+  position: absolute;
+  left: 24px;
+  top: -8px;
+  width: min(52%, 540px);
+  height: 8px;
+  background: #12303f;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+}
+[data-theme="dark"] .nav > .wrap::before {
+  background: var(--teal-d);
+}
+.navin {
+  height: 58px;
+  background: var(--teal);
+  padding: 0 18px;
+  gap: 14px;
+}
+.nav .brand,
+.nav .links a,
+.nav .navr a:not(.btn),
+.nav .nav-links a {
+  color: #12303f;
+}
+.nav .links a:hover {
+  color: #000;
+}
+.nav .brand {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-size: 21px;
+}
+.nav .brand-tag {
+  background: #12303f;
+  color: var(--teal);
+}
+.nav .links,
+.nav .nav-links {
+  font-weight: 600;
+}
+.nav .icon-btn {
+  border-color: rgba(18, 48, 63, 0.35);
+  color: #12303f;
+}
+.nav .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+.nav .btn {
+  background: #12303f;
+  color: #fff;
+}
+.nav .btn.ghost,
+.nav .btn.secondary {
+  background: transparent;
+  color: #6ba8c7;
+  border: 1.5px solid #12303f;
+}
+.nav .avatar {
+  background: #12303f;
+  color: var(--teal);
+}
+@media (max-width: 640px) {
+  .nav > .wrap::before {
+    left: 16px;
+  }
+  .navin {
+    padding: 0 12px;
+  }
+}
+
+/* ---- headlines ---- */
+h1,
+.page-title {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  width: fit-content;
+  max-width: 100%;
+}
+h1 {
+  font-size: clamp(40px, 6.4vw, 76px);
+  max-width: 14ch;
+}
+.page-title {
+  font-size: clamp(30px, 4.4vw, 46px);
+}
+h2,
+.sec-title {
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+.eyebrow {
+  color: #2b8f85;
+}
+.eyebrow::before {
+  background: var(--teal-d);
+}
+.page-sub {
+  font-weight: 500;
+}
+
+/* ---- bracketed intro ---- */
+.lede {
+  position: relative;
+  margin: 34px 0 30px;
+  padding: 22px 32px;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: clamp(16px, 1.5vw, 19px);
+  max-width: 60ch;
+  border-left: 3px solid var(--navy);
+  border-right: 3px solid var(--navy);
+}
+.lede::before,
+.lede::after {
+  content: "";
+  position: absolute;
+  height: 3px;
+  width: 44px;
+  background: var(--navy);
+}
+.lede::before {
+  top: 0;
+  left: -3px;
+}
+.lede::after {
+  bottom: 0;
+  right: -3px;
+}
+
+/* ---- buttons ---- */
+.btn {
+  border-radius: 10px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  background: var(--navy);
+  color: var(--action-ink);
+}
+[data-theme="dark"] .btn {
+  background: var(--teal);
+  color: #0b1c25;
+}
+.btn.ghost,
+.btn.secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--navy);
+}
+/* [data-theme="dark"] .btn.ghost,
+[data-theme="dark"] .btn.secondary {
+  border-color: var(--teal);
+  color: var(--action);
+} */
+/* nav is always teal, so ghost buttons there need dark text in both themes */
+[data-theme="dark"] .nav .btn.ghost,
+[data-theme="dark"] .nav .btn.secondary {
+  background: transparent;
+  color: #12303f;
+  border-color: #12303f;
+}
+[data-theme="dark"] .nav .btn.ghost:hover,
+[data-theme="dark"] .nav .btn.secondary:hover {
+  background: #12303f;
+  color: var(--teal);
+}
+.btn.ghost:hover,
+.btn.secondary:hover,
+.btn.sm:hover {
+  background: var(--navy);
+  color: var(--action-ink);
+}
+.link-btn {
+  color: #1e7f76;
+}
+
+/* ---- surfaces ---- */
+.card,
+.panel,
+.peek {
+  border-color: var(--line);
+  box-shadow: 0 1px 0 rgba(18, 48, 63, 0.04);
+}
+.peek {
+  border-radius: 16px;
+}
+.pill.ok,
+.chip.on {
+  background: var(--sel);
+}
+.band {
+  background: var(--navy);
+}
+[data-theme="dark"] .band {
+  background: var(--surface);
+}
+.auth-side {
+  background: var(--navy);
+}
+.auth-side h2 {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+/* ---- hero art ----
+.hero-art {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.hero-art .steth {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 34vw, 420px);
+  object-fit: cover;
+  object-position: 60% 40%;
+  mix-blend-mode: multiply;
+} */
+/* HERO PROBLEM SECTION */
+.hero-problem {
+  position: relative;
+  width: 100%;
+  min-height: 450px;
+
+  background-image: url("../img/stethoscope.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  align-items: center;
+
+  padding: 70px 8%;
+  margin: 0 auto;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* DARK MODE OVERLAY */
+.hero-problem::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: linear-gradient(
+    90deg,
+    rgba(5, 15, 28, 0.96) 0%,
+    rgba(5, 15, 28, 0.82) 45%,
+    rgba(5, 15, 28, 0.45) 100%
+  );
+}
+
+/* TEXT CONTENT */
+.hero-problem-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.hero-problem-content p {
+  max-width: 700px;
+
+  color: #ffffff;
+  font-size: clamp(2rem, 4.5vw, 3.8rem);
+  font-weight: 750;
+  line-height: 1.15;
+
+  margin: 0;
+  letter-spacing: -1.5px;
+}
+
+.hero-problem-content p span {
+  display: block;
+
+  max-width: 580px;
+  margin-top: 22px;
+
+  color: #b8c5d6;
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.8;
+
+  letter-spacing: 0;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .hero-problem {
+    min-height: 400px;
+    padding: 60px 6%;
+    background-position: 60% center;
+  }
+
+  .hero-problem::before {
+    background: linear-gradient(
+      90deg,
+      rgba(5, 15, 28, 0.95),
+      rgba(5, 15, 28, 0.7)
+    );
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .hero-problem {
+    min-height: 360px;
+    padding: 50px 24px;
+    background-position: center;
+  }
+
+  .hero-problem::before {
+    background: rgba(5, 15, 28, 0.82);
+  }
+
+  .hero-problem-content p {
+    font-size: 2.1rem;
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+  }
+
+  .hero-problem-content p span {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-top: 16px;
+  }
+}
+
+/* SMALL PHONES */
+@media (max-width: 380px) {
+  .hero-problem {
+    min-height: 330px;
+    padding: 40px 18px;
+  }
+
+  .hero-problem-content p {
+    font-size: 1.8rem;
+  }
+}
+
+/* [data-theme="dark"] .hero-art .steth {
+  mix-blend-mode: normal;
+  border-radius: 16px;
+  opacity: 0.9;
+} */
+.art-card {
+  background: #11323f;
+  border-radius: 16px;
+  overflow: hidden;
+  line-height: 0;
+}
+.art-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+[data-theme="dark"] .auth-side-text,
+.text {
+  color: var(--action-ink);
+}
+.hero > * {
+  min-width: 0;
+}
+.peek {
+  max-width: 100%;
+}
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .js .rv.left,
+  .js .rv.right {
+    transform: translateY(28px);
+  }
+}
+.nav .link-btn,
+.nav .nav-actions a:not(.btn) {
+  color: #12303f;
+}

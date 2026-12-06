@@ -1,37 +1,138 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MedVault flowcharts</title>
-<style>
-body{margin:0;font-family:system-ui,"Segoe UI",Roboto,sans-serif;background:#EDF1F3;color:#10222F;line-height:1.55}
-main{max-width:1200px;margin:0 auto;padding:32px 24px 80px}
-h1{margin:0 0 6px;font-size:30px}h2{margin:0 0 6px;font-size:21px}
-p{margin:0 0 12px;color:#4A5A66}
-section{background:#fff;border:1px solid #D3DCE1;border-radius:14px;padding:22px;margin:22px 0}
-.scroll{overflow:auto;border:1px solid #D3DCE1;border-radius:10px;background:#fff}
-.scroll img{display:block;max-width:none;height:auto}
-.fit img{max-width:100%}
-button{font:inherit;font-weight:600;border:1px solid #D3DCE1;background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
-small{color:#5B6C78}
-</style></head><body><main>
-<h1>MedVault: how it is built and how it works</h1>
-<p>Standard flowchart symbols: rounded = start or end, rectangle = step, diamond = decision, slanted box = input from a person, cylinder = MongoDB collection, dashed line = happens in the background or later. Wide diagrams scroll sideways. Use "Fit to width" to see the whole thing.</p>
-<div id="list"></div>
-</main>
-<script>
-const items=[
-["01-agile-in-sdlc.svg","1. Agile inside the SDLC","The six SDLC phases as lanes. Development is a loop of sprints (plan, build, review, retrospective) that repeats until the backlog is empty, then testing sends defects back to the backlog. Green is finished, grey is still to do."],
-["02-sprints.png","2. Sprints and what each one delivered","What was built in each sprint, in order. Sprints 1 to 3 are done (front end). Sprints 4 to 6 are the rest of Development: pharmacy hold requests, the Express and MongoDB backend, then notifications and admin oversight."],
-["03-system-overview.png","3. System overview with the backend","Who uses the system, the pages, the Express API layers (security, authentication, access control, routes), the scheduled jobs, MongoDB collections, file storage and the SMS or email gateway."],
-["04-registration-and-verification.svg","4. Registration and licence verification","From a hospital or pharmacy filling the form to an admin approving, asking for more information or rejecting. Shows what the browser checks, what the server checks, and what is written to MongoDB."],
-["05a-login-and-access.svg","5a. Log in, lockout and landing page","Login checks in order: locked, password, organisation approved. Then a session is created and the user is sent to the page for their role."],
-["05b-pharmacy-stock-management.svg","5b. Pharmacy stock management","Adding a medicine, editing a row or uploading a CSV. Rows are validated, saved in kobo, stamped with the time confirmed, and then show in public search."],
-["06-search-reserve-and-pickup.svg","6. Search, reserve and pick up","The main journey. A guest searches with no login. The login is only asked for at checkout (reserve). After that: pickup code and PIN, pharmacy marks Ready, patient collects, or the hold expires after 24 hours."],
-["07-order-lifecycle.png","7. Reservation (order) statuses","Pending, Ready, Collected, and the two other ending states Cancelled and Expired. Cancelled and Expired give the stock back."]
-];
-const list=document.getElementById("list");
-items.forEach(([f,t,d])=>{const s=document.createElement("section");
-s.innerHTML=`<h2>${t}</h2><p>${d}</p><p><button type="button">Fit to width</button> <small><a href="${f}">open image</a></small></p><div class="scroll"><img src="${f}" alt="${t}"></div>`;
-const b=s.querySelector("button"),w=s.querySelector(".scroll");
-b.onclick=()=>{w.classList.toggle("fit");b.textContent=w.classList.contains("fit")?"Full size":"Fit to width"};
-list.appendChild(s)});
-</script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MedVault flowcharts</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+        background: #edf1f3;
+        color: #10222f;
+        line-height: 1.55;
+      }
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 32px 24px 80px;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 30px;
+      }
+      h2 {
+        margin: 0 0 6px;
+        font-size: 21px;
+      }
+      p {
+        margin: 0 0 12px;
+        color: #4a5a66;
+      }
+      section {
+        background: #fff;
+        border: 1px solid #d3dce1;
+        border-radius: 14px;
+        padding: 22px;
+        margin: 22px 0;
+      }
+      .scroll {
+        overflow: auto;
+        border: 1px solid #d3dce1;
+        border-radius: 10px;
+        background: #fff;
+      }
+      .scroll img {
+        display: block;
+        max-width: none;
+        height: auto;
+      }
+      .fit img {
+        max-width: 100%;
+      }
+      button {
+        font: inherit;
+        font-weight: 600;
+        border: 1px solid #d3dce1;
+        background: #fff;
+        border-radius: 8px;
+        padding: 6px 12px;
+        cursor: pointer;
+      }
+      small {
+        color: #5b6c78;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>MedVault: how it is built and how it works</h1>
+      <p>
+        Standard flowchart symbols: rounded = start or end, rectangle = step,
+        diamond = decision, slanted box = input from a person, cylinder =
+        MongoDB collection, dashed line = happens in the background or later.
+        Wide diagrams scroll sideways. Use "Fit to width" to see the whole
+        thing.
+      </p>
+      <div id="list"></div>
+    </main>
+    <script>
+      const items = [
+        [
+          "01-agile-in-sdlc.svg",
+          "1. Agile inside the SDLC",
+          "The six SDLC phases as lanes. Development is a loop of sprints (plan, build, review, retrospective) that repeats until the backlog is empty, then testing sends defects back to the backlog. Green is finished, grey is still to do.",
+        ],
+        [
+          "02-sprints.png",
+          "2. Sprints and what each one delivered",
+          "What was built in each sprint, in order. Sprints 1 to 3 are done (front end). Sprints 4 to 6 are the rest of Development: pharmacy hold requests, the Express and MongoDB backend, then notifications and admin oversight.",
+        ],
+        [
+          "03-system-overview.png",
+          "3. System overview with the backend",
+          "Who uses the system, the pages, the Express API layers (security, authentication, access control, routes), the scheduled jobs, MongoDB collections, file storage and the SMS or email gateway.",
+        ],
+        [
+          "04-registration-and-verification.svg",
+          "4. Registration and licence verification",
+          "From a hospital or pharmacy filling the form to an admin approving, asking for more information or rejecting. Shows what the browser checks, what the server checks, and what is written to MongoDB.",
+        ],
+        [
+          "05a-login-and-access.svg",
+          "5a. Log in, lockout and landing page",
+          "Login checks in order: locked, password, organisation approved. Then a session is created and the user is sent to the page for their role.",
+        ],
+        [
+          "05b-pharmacy-stock-management.svg",
+          "5b. Pharmacy stock management",
+          "Adding a medicine, editing a row or uploading a CSV. Rows are validated, saved in kobo, stamped with the time confirmed, and then show in public search.",
+        ],
+        [
+          "06-search-reserve-and-pickup.svg",
+          "6. Search, reserve and pick up",
+          "The main journey. A guest searches with no login. The login is only asked for at checkout (reserve). After that: pickup code and PIN, pharmacy marks Ready, patient collects, or the hold expires after 24 hours.",
+        ],
+        [
+          "07-order-lifecycle.png",
+          "7. Reservation (order) statuses",
+          "Pending, Ready, Collected, and the two other ending states Cancelled and Expired. Cancelled and Expired give the stock back.",
+        ],
+      ];
+      const list = document.getElementById("list");
+      items.forEach(([f, t, d]) => {
+        const s = document.createElement("section");
+        s.innerHTML = `<h2>${t}</h2><p>${d}</p><p><button type="button">Fit to width</button> <small><a href="${f}">open image</a></small></p><div class="scroll"><img src="${f}" alt="${t}"></div>`;
+        const b = s.querySelector("button"),
+          w = s.querySelector(".scroll");
+        b.onclick = () => {
+          w.classList.toggle("fit");
+          b.textContent = w.classList.contains("fit")
+            ? "Full size"
+            : "Fit to width";
+        };
+        list.appendChild(s);
+      });
+    </script>
+  </body>
+</html>

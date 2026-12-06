@@ -1,7 +1,11 @@
-import mongoose from 'mongoose'
+import mongoose from "mongoose";
 
-const isPharmacy = function () { return this.type === 'pharmacy' }
-const isHospital = function () { return this.type === 'hospital' }
+const isPharmacy = function () {
+  return this.type === "pharmacy";
+};
+const isHospital = function () {
+  return this.type === "hospital";
+};
 
 const documentSchema = new mongoose.Schema(
   {
@@ -9,32 +13,40 @@ const documentSchema = new mongoose.Schema(
       type: String,
       required: true,
       enum: [
-        'premises_licence',
-        'pharmacist_annual_licence',
-        'facility_registration_certificate',
-        'mdcn_licence',
+        "premises_licence",
+        "pharmacist_annual_licence",
+        "facility_registration_certificate",
+        "mdcn_licence",
       ],
     },
     originalName: { type: String, required: true },
-    fileId: { type: mongoose.Schema.Types.ObjectId, ref: 'File', required: true },
+    fileId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "File",
+      required: true,
+    },
     mimeType: { type: String, required: true },
     size: { type: Number, required: true }, // bytes
-    status: { type: String, enum: ['under_review', 'approved', 'rejected'], default: 'under_review' },
+    status: {
+      type: String,
+      enum: ["under_review", "approved", "rejected"],
+      default: "under_review",
+    },
   },
-  { timestamps: true }
-)
+  { timestamps: true },
+);
 
 const checklistItemSchema = new mongoose.Schema(
   {
     label: { type: String, required: true },
     checked: { type: Boolean, default: false },
   },
-  { _id: false }
-)
+  { _id: false },
+);
 
 const organisationSchema = new mongoose.Schema(
   {
-    type: { type: String, required: true, enum: ['hospital', 'pharmacy'] },
+    type: { type: String, required: true, enum: ["hospital", "pharmacy"] },
 
     // Shared details
     name: { type: String, required: true, trim: true },
@@ -49,7 +61,11 @@ const organisationSchema = new mongoose.Schema(
     },
 
     // Pharmacy licences
-    pcnPremisesLicenceNumber: { type: String, trim: true, required: isPharmacy },
+    pcnPremisesLicenceNumber: {
+      type: String,
+      trim: true,
+      required: isPharmacy,
+    },
     licenceExpiry: { type: Date, required: isPharmacy },
     superintendentPharmacist: {
       name: { type: String, trim: true, required: isPharmacy },
@@ -58,7 +74,11 @@ const organisationSchema = new mongoose.Schema(
 
     // Hospital licences
     facilityType: { type: String, trim: true, required: isHospital }, // e.g. Private hospital
-    facilityRegistrationNumber: { type: String, trim: true, required: isHospital },
+    facilityRegistrationNumber: {
+      type: String,
+      trim: true,
+      required: isHospital,
+    },
     registrationExpiry: { type: Date, required: isHospital },
     medicalDirector: {
       name: { type: String, trim: true, required: isHospital },
@@ -70,19 +90,23 @@ const organisationSchema = new mongoose.Schema(
     // Verification workflow
     status: {
       type: String,
-      enum: ['under_review', 'needs_info', 'approved', 'rejected'],
-      default: 'under_review',
+      enum: ["under_review", "needs_info", "approved", "rejected"],
+      default: "under_review",
     },
     submittedAt: { type: Date, default: Date.now },
     consentAt: { type: Date, required: true }, // the "I confirm these details..." checkbox
     reviewChecklist: [checklistItemSchema],
     reviewNote: { type: String, trim: true }, // "Note to applicant"
-    reviewedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
+    reviewedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
     reviewedAt: { type: Date, default: null },
   },
-  { timestamps: true }
-)
+  { timestamps: true },
+);
 
-organisationSchema.index({ status: 1, submittedAt: -1 }) // fast queue tabs
+organisationSchema.index({ status: 1, submittedAt: -1 }); // fast queue tabs
 
-export default mongoose.model('Organisation', organisationSchema)
+export default mongoose.model("Organisation", organisationSchema);

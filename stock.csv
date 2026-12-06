@@ -1,0 +1,35 @@
+generic_name,brand_name,strength,form,nafdac_number,expiry_date,quantity,price_naira
+Riluzole,Rilutek,50 mg,Tablet,A4-1234,2027-12-31,12,48000
+Levetiracetam,Keppra,500 mg,Tablet,A4-2210,2027-11-30,86,6500
+Carbamazepine,Tegretol,200 mg,Tablet,A4-0987,2028-03-31,140,1800
+Sodium valproate,Epilim,200 mg,Tablet,A4-3341,2027-10-31,60,3200
+Baclofen,Lioresal,10 mg,Tablet,A4-1175,2027-09-30,4,2400
+Pyridostigmine,Mestinon,60 mg,Tablet,B1-0412,2027-08-31,18,9800
+Levodopa/Carbidopa,Sinemet,250/25 mg,Tablet,A4-5520,2027-07-31,30,14500
+Amlodipine,Norvasc,5 mg,Tablet,A4-0121,2028-01-31,320,900
+Lisinopril,Zestril,10 mg,Tablet,A4-0344,2028-02-29,210,1100
+Losartan,Cozaar,50 mg,Tablet,A4-0777,2027-12-15,175,1500
+Metformin,Glucophage,500 mg,Tablet,A4-0050,2028-04-30,600,600
+Glibenclamide,Daonil,5 mg,Tablet,A4-0099,2028-05-31,260,500
+Insulin glargine,Lantus,100 IU/ml,Injection,B1-3320,2027-06-30,6,22500
+Insulin aspart,NovoRapid,100 IU/ml,Injection,B1-3321,2027-06-30,0,19800
+Salbutamol,Ventolin,100 mcg,Inhaler,A4-1500,2027-10-31,44,3200
+Salbutamol,Ventolin,2 mg/5 ml,Syrup,A4-1502,2027-09-30,25,1800
+Budesonide,Pulmicort,200 mcg,Inhaler,A4-1501,2027-08-31,9,11500
+Amoxicillin/Clavulanate,Augmentin,625 mg,Tablet,A4-0610,2027-11-30,280,4200
+Ceftriaxone,Rocephin,1 g,Injection,A4-0702,2027-12-31,95,2800
+Ciprofloxacin,Ciprobay,500 mg,Tablet,A4-0655,2028-01-31,190,2100
+Artemether/Lumefantrine,Coartem,80/480 mg,Tablet,A4-0802,2028-03-31,500,2500
+Paracetamol,Panadol,500 mg,Tablet,A4-0010,2028-06-30,1200,300
+Ibuprofen,Brufen,400 mg,Tablet,A4-0021,2028-02-29,800,450
+Diclofenac,Voltaren,50 mg,Tablet,A4-0033,2028-01-31,410,700
+Omeprazole,Losec,20 mg,Capsule,A4-0901,2027-12-31,330,1200
+Atorvastatin,Lipitor,20 mg,Tablet,A4-0450,2028-03-31,150,3000
+Warfarin,Marevan,5 mg,Tablet,A4-0460,2027-09-30,3,2700
+Furosemide,Lasix,40 mg,Tablet,A4-0470,2028-04-30,220,600
+Prednisolone,Deltacortril,5 mg,Tablet,A4-0480,2027-11-30,140,800
+Hydrocortisone,Solu-Cortef,100 mg,Injection,B1-0490,2027-10-31,2,4500
+Zinc sulphate,Zincovit,20 mg,Tablet,A4-0820,2028-05-31,380,400
+Oral rehydration salts,ORS,20.5 g,Sachet,A4-0830,2028-06-30,750,200
+Clotrimazole,Canesten,1%,Cream,A4-0840,2027-12-31,70,1500
+Gentamicin,Garamycin,0.3%,Drops,A4-0850,2027-08-31,8,900

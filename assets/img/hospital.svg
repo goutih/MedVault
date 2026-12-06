@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1083" role="img" aria-label="Hospital building with a map pin, a pill and a delivery van">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123750"/><stop offset="1" stop-color="#0C2431"/></linearGradient></defs>
+<rect width="1280" height="1083" fill="url(#sky)"/>
+<circle cx="222" cy="296" r="172" fill="#16435A" opacity=".75"/>
+<circle cx="1058" cy="196" r="113" fill="#16435A" opacity=".75"/>
+<rect y="915" width="1280" height="168" fill="#061A24"/>
+<!-- wings -->
+<rect x="222" y="526" width="187" height="389" rx="18" fill="#C7DBE4"/>
+<rect x="872" y="526" width="186" height="389" rx="18" fill="#C7DBE4"/>
+<g fill="#80B4C8"><rect x="262" y="586" width="107" height="54" rx="8"/><rect x="911" y="586" width="107" height="54" rx="8"/></g>
+<g fill="#A0C8D8"><rect x="262" y="694" width="107" height="54" rx="8"/><rect x="911" y="694" width="107" height="54" rx="8"/></g>
+<!-- main -->
+<rect x="370" y="296" width="540" height="619" rx="18" fill="#E6F1F4"/>
+<g fill="#80B4C8"><rect x="424" y="359" width="74" height="74" rx="9"/><rect x="603" y="483" width="74" height="74" rx="9"/><rect x="783" y="359" width="74" height="74" rx="9"/><rect x="424" y="605" width="74" height="74" rx="9"/><rect x="783" y="605" width="74" height="74" rx="9"/></g>
+<g fill="#B0D5DF"><rect x="603" y="359" width="74" height="74" rx="9"/><rect x="424" y="483" width="74" height="74" rx="9"/><rect x="783" y="483" width="74" height="74" rx="9"/><rect x="603" y="605" width="74" height="74" rx="9"/></g>
+<path d="M571 915V772a69 69 0 0 1 138 0v143z" fill="#0C2230"/>
+<!-- cross -->
+<rect x="566" y="172" width="148" height="148" rx="30" fill="#2DD4BF"/>
+<rect x="628" y="195" width="24" height="102" rx="12" fill="#04201C"/><rect x="590" y="234" width="100" height="24" rx="12" fill="#04201C"/>
+<!-- pin -->
+<path d="M281 320C250 285 226 248 226 222a55 55 0 0 1 110 0c0 26-24 63-55 98z" fill="#5EEAD4"/><circle cx="281" cy="222" r="19" fill="#0A1A24"/>
+<!-- pill -->
+<g transform="rotate(-28 1083 318)"><rect x="993" y="288" width="180" height="60" rx="30" fill="#F2F8FA"/><path d="M1083 288h60a30 30 0 0 1 0 60h-60z" fill="#2DD4BF"/></g>
+<!-- van -->
+<rect x="99" y="802" width="172" height="113" rx="18" fill="#F2F8FA"/>
+<rect x="99" y="836" width="172" height="20" fill="#2DD4BF"/>
+<rect x="128" y="866" width="45" height="49" rx="6" fill="#80B4C8"/>
+<circle cx="138" cy="920" r="22" fill="#0C2230"/><circle cx="237" cy="920" r="22" fill="#0C2230"/>
+</svg>

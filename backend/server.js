@@ -12,8 +12,6 @@ import staffRoutes from "./routes/staff.routes.js";
 import stockRoutes from "./routes/stock.routes.js";
 import cors from "cors";
 
-
-
 const allowed = [
   "http://127.0.0.1:5501",
   "http://localhost:5501",
