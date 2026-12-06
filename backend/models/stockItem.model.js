@@ -33,12 +33,11 @@ const stockItemSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-stockItemSchema.pre("validate", function (next) {
+stockItemSchema.pre('validate', function () {
   this.matchKey = [this.genericName, this.brandName, this.strength, this.form]
-    .map((v) => (v || "").trim().toLowerCase())
-    .join("|");
-  next();
-});
+    .map((v) => (v || '').trim().toLowerCase())
+    .join('|')
+})
 
 // One listing per medicine per pharmacy
 stockItemSchema.index({ organisation: 1, matchKey: 1 }, { unique: true });

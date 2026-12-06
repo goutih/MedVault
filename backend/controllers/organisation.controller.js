@@ -116,17 +116,21 @@ export async function updateMyOrganisation(req, res) {
     }
 
     // Replace documents: swap the record, remember the old file to delete after saving
-    const oldFiles = [];
+    // Replace documents: save the new file, remember the old one to delete after saving
     for (const [field, kind] of Object.entries(FILE_KINDS[org.type])) {
-      const f = req.files?.[field]?.[0];
-      if (!f) continue;
-      const doc = org.documents.find((d) => d.kind === kind);
-      const newIds = [];
-      const oldIds = [];
-      const fail = async (status, message) => {
-        await deleteFiles(newIds);
-        return res.status(status).json({ message });
-      };
+      const f = req.files?.[field]?.[0]
+      if (!f) continue
+      const doc = org.documents.find((d) => d.kind === kind)
+      if (!doc) continue
+
+      const newId = await saveFile(f)
+      newIds.push(newId)
+      oldIds.push(doc.fileId)
+      doc.fileId = newId
+      doc.originalName = f.originalname
+      doc.mimeType = f.mimetype
+      doc.size = f.size
+      doc.status = 'under_review'
     }
 
     // Back into the queue

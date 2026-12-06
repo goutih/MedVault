@@ -1,6 +1,7 @@
-import Organisation from "../models/organisation.model.js";
-import mongoose from "mongoose";
-import File from "../models/file.model.js";
+import Organisation from '../models/organisation.model.js'
+import mongoose from 'mongoose'
+import File from '../models/file.model.js'
+import User from '../models/user.model.js'
 
 const STATUSES = ["under_review", "needs_info", "approved", "rejected"];
 
@@ -40,12 +41,27 @@ export async function getOrganisation(req, res) {
     }
 
     const org = await Organisation.findById(id)
-      .populate("reviewedBy", "name")
-      .select("-documents.fileId");
+      .populate('reviewedBy', 'name')
+      .select('-documents.fileId')
+      .lean()
 
-    if (!org)
-      return res.status(404).json({ message: "Organisation not found" });
-    res.json(org);
+    if (!org) return res.status(404).json({ message: 'Organisation not found' })
+
+    const admin = await User.findOne({ organisation: id, role: 'org_admin' })
+      .select('name email phone lockUntil')
+      .lean()
+
+    res.json({
+      ...org,
+      admin: admin && {
+        id: admin._id,
+        name: admin.name,
+        email: admin.email,
+        phone: admin.phone,
+        locked: !!(admin.lockUntil && admin.lockUntil > new Date()),
+        lockUntil: admin.lockUntil,
+      },
+    })
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: "Something went wrong" });
@@ -153,5 +169,23 @@ export async function reviewOrganisation(req, res) {
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: "Something went wrong" });
+  }
+}
+
+
+export async function unlockUser(req, res) {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ message: 'Invalid id' })
+
+    // Kemi can unlock organisation admins, never other platform admins
+    const r = await User.updateOne(
+      { _id: req.params.id, role: 'org_admin' },
+      { failedLogins: 0, lockUntil: null }
+    )
+    if (!r.matchedCount) return res.status(404).json({ message: 'User not found' })
+    res.json({ message: 'Unlocked' })
+  } catch (err) {
+    console.error(err)
+    res.status(500).json({ message: 'Something went wrong' })
   }
 }
