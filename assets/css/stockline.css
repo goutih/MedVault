@@ -117,7 +117,7 @@ a {
 .nav .btn.ghost,
 .nav .btn.secondary {
   background: transparent;
-  color: #6ba8c7;
+  color: var(--ink);
   border: 1.5px solid #12303f;
 }
 .nav .avatar {
